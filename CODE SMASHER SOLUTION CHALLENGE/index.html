@@ -1,0 +1,3982 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta name="view-transition" content="same-origin">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HealthCare+ | Emergency Healthcare Assistant</title>
+  <meta name="description"
+    content="India's bilingual emergency healthcare assistant. Instant SOS, nearby hospitals, first aid guide, medicine reminders, and 24/7 AI health support.">
+  <script>
+    // ── AUTH GUARD ──
+    (function () {
+      if (!localStorage.getItem("hcRole")) {
+        window.location.replace("login.html");
+      }
+      // Apply saved theme early to prevent FOUC
+      const theme = localStorage.getItem("hcTheme") || "light";
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1847c9">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ══════════════════════════════════════════════════════════════
+   DESIGN TOKENS — LIGHT & DARK
+══════════════════════════════════════════════════════════════ */
+    :root {
+      --primary: #1847c9;
+      --primary-dark: #0f35a0;
+      --primary-light: #e8eefb;
+      --primary-mid: #3a6fef;
+      --accent: #e8f0fe;
+      --red: #dc2626;
+      --red-dark: #991b1b;
+      --red-light: #fef2f2;
+      --green: #16a34a;
+      --green-light: #f0fdf4;
+      --amber: #d97706;
+      --amber-light: #fffbeb;
+      --purple: #7c3aed;
+      --purple-light: #f5f3ff;
+      --teal: #0d9488;
+      --teal-light: #f0fdfa;
+      --white: #ffffff;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-300: #cbd5e1;
+      --gray-400: #94a3b8;
+      --gray-500: #64748b;
+      --gray-600: #475569;
+      --gray-700: #334155;
+      --gray-800: #1e293b;
+      --gray-900: #0f172a;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+      --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.03);
+      --r-sm: 8px;
+      --r-md: 12px;
+      --r-lg: 16px;
+      --r-xl: 24px;
+      --r-full: 9999px;
+    }
+
+    [data-theme="dark"] {
+      --primary: #4f82f5;
+      --primary-dark: #3a6fef;
+      --primary-light: #1e2d4a;
+      --accent: #1e2d4a;
+      --red: #f87171;
+      --red-dark: #ef4444;
+      --red-light: #2d1515;
+      --green: #4ade80;
+      --green-light: #162a1e;
+      --amber: #fbbf24;
+      --amber-light: #2d2010;
+      --purple: #a78bfa;
+      --purple-light: #1e1830;
+      --teal: #2dd4bf;
+      --teal-light: #0f2520;
+      --white: #1e293b;
+      --gray-50: #0f172a;
+      --gray-100: #1e293b;
+      --gray-200: #334155;
+      --gray-300: #475569;
+      --gray-400: #64748b;
+      --gray-500: #94a3b8;
+      --gray-600: #cbd5e1;
+      --gray-700: #e2e8f0;
+      --gray-800: #f1f5f9;
+      --gray-900: #f8fafc;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-size: 15px;
+      line-height: 1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* ══ TOP BAR ══ */
+    .top-bar {
+      background: var(--gray-900);
+      color: var(--gray-400);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 32px;
+      font-size: 12px;
+      font-weight: 500;
+      flex-wrap: wrap;
+      gap: 6px;
+      position: relative;
+      z-index: 210;
+    }
+
+    .top-bar a {
+      color: var(--gray-300);
+      transition: color 0.15s;
+    }
+
+    .top-bar a:hover {
+      color: white;
+    }
+
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .top-bar-divider {
+      width: 1px;
+      height: 14px;
+      background: var(--gray-700);
+    }
+
+    #liveClock {
+      color: #4ade80;
+      font-weight: 700;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ══ NAVBAR ══ */
+    .navbar {
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--primary);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    .brand-name span {
+      color: var(--red);
+    }
+
+    .brand-tagline {
+      font-size: 10px;
+      color: var(--text-muted);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .navbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .nav-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-600);
+      padding: 6px 14px;
+      border-radius: var(--r-full);
+      transition: all 0.15s;
+    }
+
+    .nav-link:hover {
+      background: var(--gray-100);
+      color: var(--text);
+    }
+
+    .nav-link.active {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .navbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* ══ DARK MODE TOGGLE ══ */
+    .theme-toggle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      background: var(--gray-100);
+      cursor: pointer;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      padding: 0;
+      margin: 0;
+      width: 36px;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      transform: rotate(20deg);
+    }
+
+    /* ══ BUTTONS ══ */
+    button,
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: var(--r-md);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+      letter-spacing: -0.01em;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 1px 2px rgba(24, 71, 201, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      width: auto;
+      margin-top: 0;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(24, 71, 201, 0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      width: auto;
+      margin-top: 0;
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--gray-600);
+      border: 1px solid var(--border);
+      width: auto;
+      margin-top: 0;
+    }
+
+    .btn-ghost:hover {
+      background: var(--gray-100);
+      color: var(--text);
+    }
+
+    .btn-danger {
+      background: var(--red);
+      color: white;
+      box-shadow: 0 1px 2px rgba(220, 38, 38, 0.3);
+      width: auto;
+      margin-top: 0;
+    }
+
+    .btn-danger:hover {
+      background: var(--red-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-success {
+      background: var(--green);
+      color: white;
+      width: auto;
+      margin-top: 0;
+    }
+
+    .btn-success:hover {
+      background: #15803d;
+      transform: translateY(-1px);
+    }
+
+    .btn-sm {
+      padding: 7px 14px;
+      font-size: 13px;
+      border-radius: var(--r-sm);
+    }
+
+    .btn-lg {
+      padding: 14px 28px;
+      font-size: 15px;
+      border-radius: var(--r-lg);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* ══ LANG TOGGLE ══ */
+    .lang-toggle {
+      background: var(--gray-100);
+      color: var(--gray-700);
+      border: 1px solid var(--border);
+      border-radius: var(--r-full);
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      letter-spacing: 0.02em;
+      margin: 0;
+      width: auto;
+    }
+
+    .lang-toggle:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: var(--primary);
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* ══ HERO ══ */
+    .hero {
+      background: linear-gradient(135deg, #0a1628 0%, #1a2a5e 45%, #1847c9 100%);
+      color: white;
+      padding: 64px 32px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .hero-particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      animation: floatParticle linear infinite;
+    }
+
+    @keyframes floatParticle {
+      0% {
+        transform: translateY(100%) scale(0);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 1;
+      }
+
+      90% {
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(-100px) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(99, 140, 255, 0.2) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -50px;
+      left: 20%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(74, 222, 128, 0.08) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      max-width: 960px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 48px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: var(--r-full);
+      margin-bottom: 18px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero-badge-dot {
+      width: 6px;
+      height: 6px;
+      background: #4ade80;
+      border-radius: 50%;
+      animation: blink 1.5s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0.3
+      }
+    }
+
+    .hero h1 {
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 em {
+      font-family: 'Instrument Serif', serif;
+      font-style: italic;
+      color: #93c5fd;
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      line-height: 1.75;
+      color: rgba(255, 255, 255, 0.78);
+      max-width: 480px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .hero-stat-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: var(--r-lg);
+      padding: 18px 22px;
+      text-align: center;
+      min-width: 140px;
+      backdrop-filter: blur(12px);
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .hero-stat-card:hover {
+      background: rgba(255, 255, 255, 0.16);
+      transform: translateY(-2px);
+    }
+
+    .hero-stat-number {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: white;
+      line-height: 1;
+    }
+
+    .hero-stat-label {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.65);
+      font-weight: 600;
+      margin-top: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* ══ TRUST BAR ══ */
+    .trust-bar {
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      flex-wrap: wrap;
+      transition: background 0.3s;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-600);
+    }
+
+    .trust-icon {
+      width: 28px;
+      height: 28px;
+      background: var(--primary-light);
+      border-radius: var(--r-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    /* ══ CONTAINER ══ */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 24px;
+    }
+
+    /* ══ SECTION HEADER ══ */
+    .section-header {
+      margin-bottom: 24px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .section-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ══ CARD ══ */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--r-xl);
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+      padding: 28px;
+      margin-bottom: 20px;
+      transition: box-shadow 0.2s, transform 0.2s, background 0.3s, border-color 0.3s;
+      animation: fadeUp 0.45s ease both;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-lg);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card:nth-child(2) {
+      animation-delay: 0.07s;
+    }
+
+    .card:nth-child(3) {
+      animation-delay: 0.14s;
+    }
+
+    .card:nth-child(4) {
+      animation-delay: 0.21s;
+    }
+
+    .card:nth-child(5) {
+      animation-delay: 0.28s;
+    }
+
+    .card:nth-child(6) {
+      animation-delay: 0.35s;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--gray-100);
+    }
+
+    [data-theme="dark"] .card-header {
+      border-bottom-color: var(--border);
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--r-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .card-icon-blue {
+      background: var(--primary-light);
+    }
+
+    .card-icon-red {
+      background: var(--red-light);
+    }
+
+    .card-icon-green {
+      background: var(--green-light);
+    }
+
+    .card-icon-amber {
+      background: var(--amber-light);
+    }
+
+    .card-icon-purple {
+      background: var(--purple-light);
+    }
+
+    .card-icon-teal {
+      background: var(--teal-light);
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+
+    .card-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* ══ STATS GRID ══ */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 18px;
+      text-align: center;
+      box-shadow: var(--shadow-xs);
+      transition: all 0.2s;
+      animation: fadeUp 0.4s ease both;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .stat-number {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.04em;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* ══ BADGES ══ */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: var(--r-full);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-green {
+      background: var(--green-light);
+      color: var(--green);
+      border: 1px solid rgba(22, 163, 74, 0.2);
+    }
+
+    .badge-red {
+      background: var(--red-light);
+      color: var(--red);
+      border: 1px solid rgba(220, 38, 38, 0.2);
+    }
+
+    .badge-blue {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid rgba(24, 71, 201, 0.2);
+    }
+
+    .badge-amber {
+      background: var(--amber-light);
+      color: var(--amber);
+      border: 1px solid rgba(217, 119, 6, 0.2);
+    }
+
+    .badge-purple {
+      background: var(--purple-light);
+      color: var(--purple);
+      border: 1px solid rgba(124, 58, 237, 0.2);
+    }
+
+    /* ══ EMERGENCY STRIP ══ */
+    .emergency-strip {
+      background: linear-gradient(135deg, #991b1b, #dc2626);
+      color: white;
+      padding: 14px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .emergency-strip-text {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .emergency-strip a {
+      color: white;
+      font-weight: 800;
+      text-decoration: underline;
+    }
+
+    /* ══ SOS ══ */
+    .sos-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 0 8px;
+    }
+
+    .sos-ring-outer {
+      position: relative;
+      width: 160px;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .sos-ring-outer::before,
+    .sos-ring-outer::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      animation: sos-pulse 2.4s ease-in-out infinite;
+    }
+
+    .sos-ring-outer::before {
+      inset: -12px;
+      background: rgba(220, 38, 38, 0.12);
+    }
+
+    .sos-ring-outer::after {
+      inset: -24px;
+      background: rgba(220, 38, 38, 0.06);
+      animation-delay: 0.6s;
+    }
+
+    @keyframes sos-pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+
+      50% {
+        transform: scale(1.08);
+        opacity: 0.45;
+      }
+    }
+
+    .sos-btn {
+      width: 160px !important;
+      height: 160px !important;
+      border-radius: 50% !important;
+      background: linear-gradient(145deg, #ef4444, #dc2626) !important;
+      border: none !important;
+      cursor: pointer !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 3px !important;
+      color: white !important;
+      box-shadow: 0 0 0 6px rgba(220, 38, 38, 0.15), 0 10px 30px rgba(220, 38, 38, 0.45) !important;
+      transition: all 0.2s !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      z-index: 1;
+      position: relative;
+    }
+
+    .sos-btn:hover {
+      background: linear-gradient(145deg, #dc2626, #b91c1c) !important;
+      transform: scale(1.06) !important;
+      box-shadow: 0 0 0 10px rgba(220, 38, 38, 0.15), 0 14px 40px rgba(220, 38, 38, 0.55) !important;
+    }
+
+    .sos-btn:active {
+      transform: scale(0.96) !important;
+    }
+
+    .sos-btn-icon {
+      font-size: 36px;
+      line-height: 1;
+    }
+
+    .sos-btn-label {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .sos-btn-sub {
+      font-size: 9px;
+      font-weight: 600;
+      opacity: 0.75;
+      letter-spacing: 0.08em;
+    }
+
+    #sosMessage {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 18px;
+      background: var(--red-light);
+      border: 1px solid rgba(220, 38, 38, 0.2);
+      border-radius: var(--r-lg);
+      color: var(--red);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.7;
+      width: 100%;
+    }
+
+    #sosMessage.show {
+      display: block;
+    }
+
+    .last-sos-time {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    /* ══ VOICE / SHAKE ROWS ══ */
+    .voice-sos-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--gray-50);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      margin-top: 12px;
+      transition: background 0.3s;
+    }
+
+    .voice-indicator {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gray-300);
+      flex-shrink: 0;
+      transition: all 0.3s;
+    }
+
+    .voice-indicator.listening {
+      background: var(--green);
+      animation: blink 1s infinite;
+    }
+
+    .voice-indicator.triggered {
+      background: var(--red);
+      animation: blink 0.4s infinite;
+    }
+
+    .voice-text {
+      flex: 1;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .voice-toggle {
+      font-size: 12px !important;
+      padding: 6px 12px !important;
+      border-radius: var(--r-full) !important;
+      background: var(--green-light) !important;
+      color: var(--green) !important;
+      border: 1px solid rgba(22, 163, 74, 0.2) !important;
+      width: auto !important;
+      margin: 0 !important;
+      box-shadow: none !important;
+    }
+
+    .voice-toggle.active {
+      background: var(--red-light) !important;
+      color: var(--red) !important;
+      border-color: rgba(220, 38, 38, 0.2) !important;
+    }
+
+    /* ══ QUICK ACTIONS ══ */
+    .quick-action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .quick-action {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      background: var(--gray-50);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .quick-action:hover {
+      background: var(--primary-light);
+      border-color: rgba(24, 71, 201, 0.2);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .qa-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--r-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+    }
+
+    .qa-text {
+      flex: 1;
+    }
+
+    .qa-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .qa-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .qa-arrow {
+      color: var(--gray-400);
+      font-size: 14px;
+    }
+
+    /* ══ HEALTH VITALS ══ */
+    .vitals-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .vital-card {
+      background: var(--gray-50);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 16px;
+      text-align: center;
+      transition: all 0.2s;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .vital-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0.06;
+      border-radius: var(--r-lg);
+      transition: opacity 0.2s;
+    }
+
+    .vital-card.vc-heart::before {
+      background: var(--red);
+    }
+
+    .vital-card.vc-bp::before {
+      background: var(--purple);
+    }
+
+    .vital-card.vc-spo2::before {
+      background: var(--teal);
+    }
+
+    .vital-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .vital-card:hover::before {
+      opacity: 0.12;
+    }
+
+    .vital-icon {
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+
+    .vital-value {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    .vc-heart .vital-value {
+      color: var(--red);
+    }
+
+    .vc-bp .vital-value {
+      color: var(--purple);
+    }
+
+    .vc-spo2 .vital-value {
+      color: var(--teal);
+    }
+
+    .vital-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 2px;
+    }
+
+    .vital-status {
+      font-size: 10px;
+      font-weight: 700;
+      margin-top: 4px;
+      padding: 2px 8px;
+      border-radius: var(--r-full);
+      display: inline-block;
+    }
+
+    .vs-normal {
+      background: var(--green-light);
+      color: var(--green);
+    }
+
+    .vs-warning {
+      background: var(--amber-light);
+      color: var(--amber);
+    }
+
+    .vs-danger {
+      background: var(--red-light);
+      color: var(--red);
+    }
+
+    /* ══ HEALTH TIP ══ */
+    .health-tip-card {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #1847c9 100%);
+      border-radius: var(--r-xl);
+      padding: 24px 28px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 20px;
+      animation: fadeUp 0.45s ease both;
+      animation-delay: 0.3s;
+    }
+
+    .health-tip-card::before {
+      content: '';
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(147, 197, 253, 0.15) 0%, transparent 70%);
+    }
+
+    .tip-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.5);
+      margin-bottom: 8px;
+    }
+
+    .tip-text {
+      font-size: 15px;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 500;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tip-category {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--r-full);
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* ── PRINT ── */
+    @media print {
+      .navbar,
+      .top-bar,
+      .footer,
+      .no-print {
+        display: none !important;
+      }
+
+      body {
+        background: white;
+        color: black;
+      }
+    }
+    
+    @view-transition { navigation: auto; }
+    .navbar { view-transition-name: navbar; }
+    .bottom-nav { view-transition-name: bottom-nav; }
+    .top-bar { view-transition-name: top-bar; }
+
+    /* Enhanced View Transitions for Smooth Navigation */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation-duration: 0.4s;
+      animation-timing-function: cubic-bezier(0.4, 0.0, 0.2, 1);
+    }
+
+    ::view-transition-old(navbar),
+    ::view-transition-new(navbar) {
+      animation-duration: 0.3s;
+      animation-timing-function: ease-out;
+    }
+
+    ::view-transition-old(top-bar),
+    ::view-transition-new(top-bar) {
+      animation-duration: 0.25s;
+      animation-timing-function: ease-out;
+    }
+
+    /* Smooth fade and slide effects */
+    ::view-transition-old(root) {
+      animation-name: fade-out;
+    }
+
+    ::view-transition-new(root) {
+      animation-name: fade-in;
+    }
+
+    @keyframes fade-out {
+      to {
+        opacity: 0;
+        transform: scale(0.98);
+      }
+    }
+
+    @keyframes fade-in {
+      from {
+        opacity: 0;
+        transform: scale(1.02);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Navbar specific transitions */
+    ::view-transition-old(navbar) {
+      animation-name: navbar-slide-out;
+    }
+
+    ::view-transition-new(navbar) {
+      animation-name: navbar-slide-in;
+    }
+
+    @keyframes navbar-slide-out {
+      to {
+        opacity: 0.8;
+        transform: translateY(-2px);
+      }
+    }
+
+    @keyframes navbar-slide-in {
+      from {
+        opacity: 0.8;
+        transform: translateY(2px);
+      }
+    }
+
+    /* Top bar transitions */
+    ::view-transition-old(top-bar) {
+      animation-name: topbar-fade-out;
+    }
+
+    ::view-transition-new(top-bar) {
+      animation-name: topbar-fade-in;
+    }
+
+    @keyframes topbar-fade-out {
+      to {
+        opacity: 0.9;
+      }
+    }
+
+    @keyframes topbar-fade-in {
+      from {
+        opacity: 0.9;
+      }
+    }
+
+    .tip-nav {
+      display: flex;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .tip-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+      padding: 0;
+      margin: 0;
+      width: 6px;
+    }
+
+    .tip-dot.active {
+      background: white;
+      transform: scale(1.4);
+    }
+
+    /* ══ EMERGENCY CONTACTS QUICK DIAL ══ */
+    .ec-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .ec-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      background: var(--gray-50);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      transition: all 0.2s;
+    }
+
+    .ec-card:hover {
+      background: var(--red-light);
+      border-color: rgba(220, 38, 38, 0.2);
+      transform: translateX(3px);
+    }
+
+    .ec-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .ec-info {
+      flex: 1;
+    }
+
+    .ec-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .ec-relation {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .ec-call-btn {
+      background: var(--green) !important;
+      color: white !important;
+      padding: 8px 16px !important;
+      border-radius: var(--r-full) !important;
+      font-size: 12px !important;
+      font-weight: 700 !important;
+      margin: 0 !important;
+      box-shadow: none !important;
+      width: auto !important;
+      gap: 4px !important;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .ec-call-btn:hover {
+      background: #15803d !important;
+      transform: scale(1.05) !important;
+    }
+
+    /* ══ SYMPTOM CHECKER ══ */
+    .symptom-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .symptom-chip {
+      padding: 7px 14px;
+      border-radius: var(--r-full);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--gray-50);
+      color: var(--gray-600);
+      border: 1.5px solid var(--border);
+      transition: all 0.15s;
+      width: auto;
+      margin: 0;
+      box-shadow: none;
+    }
+
+    .symptom-chip:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .symptom-chip.selected {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .symptom-chip.danger-selected {
+      background: var(--red);
+      color: white;
+      border-color: var(--red);
+    }
+
+    .symptom-result {
+      display: none;
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: var(--r-lg);
+      border: 1px solid;
+      line-height: 1.7;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .symptom-result.show {
+      display: block;
+    }
+
+    .symptom-result.level-low {
+      background: var(--green-light);
+      border-color: rgba(22, 163, 74, 0.25);
+      color: var(--green);
+    }
+
+    .symptom-result.level-med {
+      background: var(--amber-light);
+      border-color: rgba(217, 119, 6, 0.25);
+      color: var(--amber);
+    }
+
+    .symptom-result.level-high {
+      background: var(--red-light);
+      border-color: rgba(220, 38, 38, 0.25);
+      color: var(--red);
+    }
+
+    .symptom-check-btn {
+      margin-top: 14px;
+      background: var(--primary) !important;
+      color: white !important;
+      padding: 10px 22px !important;
+      border-radius: var(--r-lg) !important;
+      font-size: 13px !important;
+      font-weight: 700 !important;
+      width: auto !important;
+      margin: 14px 0 0 !important;
+      box-shadow: none !important;
+    }
+
+    .symptom-clear-btn {
+      margin-top: 8px;
+      background: var(--gray-100) !important;
+      color: var(--gray-600) !important;
+      padding: 8px 18px !important;
+      border-radius: var(--r-lg) !important;
+      font-size: 12px !important;
+      font-weight: 700 !important;
+      width: auto !important;
+      margin: 8px 0 0 6px !important;
+      box-shadow: none !important;
+      border: 1px solid var(--border) !important;
+    }
+
+    /* ══ WEATHER/AQI ══ */
+    .weather-aqi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .weather-box {
+      background: var(--gray-50);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 16px;
+    }
+
+    .weather-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .weather-emoji {
+      font-size: 32px;
+    }
+
+    .weather-temp {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--text);
+    }
+
+    .weather-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    .aqi-value {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    .aqi-good {
+      color: var(--green);
+    }
+
+    .aqi-moderate {
+      color: var(--amber);
+    }
+
+    .aqi-poor {
+      color: var(--red);
+    }
+
+    .aqi-advice {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    /* ══ DONOR TOGGLE ══ */
+    .donor-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px;
+      background: var(--gray-50);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      margin-top: 14px;
+    }
+
+    .donor-row .donor-icon {
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .donor-text {
+      flex: 1;
+    }
+
+    .donor-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .donor-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 46px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--gray-300);
+      border-radius: var(--r-full);
+      transition: 0.3s;
+    }
+
+    .toggle-slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background: white;
+      border-radius: 50%;
+      transition: 0.3s;
+      box-shadow: var(--shadow-sm);
+    }
+
+    input:checked+.toggle-slider {
+      background: var(--red);
+    }
+
+    input:checked+.toggle-slider:before {
+      transform: translateX(20px);
+    }
+
+    /* ══ HOSPITAL CARDS ══ */
+    .hosp-live-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 16px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow-xs);
+      transition: all 0.3s;
+      animation: fadeUp 0.4s ease both;
+    }
+
+    .hosp-live-card:hover {
+      transform: translateX(3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .hosp-live-card.critical {
+      border-color: rgba(220, 38, 38, 0.3);
+      background: var(--red-light);
+    }
+
+    .hosp-live-card.warning {
+      border-color: rgba(217, 119, 6, 0.3);
+      background: var(--amber-light);
+    }
+
+    .hosp-name-row {
+      flex: 1;
+    }
+
+    .hosp-live-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .hosp-live-type {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .hosp-live-dist {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .beds-bar-wrap {
+      width: 120px;
+      flex-shrink: 0;
+    }
+
+    .beds-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .beds-bar {
+      height: 8px;
+      background: var(--gray-200);
+      border-radius: var(--r-full);
+      overflow: hidden;
+    }
+
+    .beds-fill {
+      height: 100%;
+      border-radius: var(--r-full);
+      transition: width 0.8s ease, background 0.4s;
+    }
+
+    .beds-fill.high {
+      background: var(--green);
+    }
+
+    .beds-fill.med {
+      background: var(--amber);
+    }
+
+    .beds-fill.low {
+      background: var(--red);
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      animation: blink 1.5s infinite;
+      flex-shrink: 0;
+    }
+
+    .live-dot.red {
+      background: var(--red);
+    }
+
+    .live-dot.amber {
+      background: var(--amber);
+    }
+
+    /* ══ FIRST AID MODAL ══ */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.7);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(5px);
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .modal {
+      background: var(--card-bg);
+      border-radius: var(--r-xl);
+      max-width: 580px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-xl);
+      animation: slideUp 0.3s ease;
+      border: 1px solid var(--border);
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .modal-header {
+      position: sticky;
+      top: 0;
+      background: var(--card-bg);
+      padding: 20px 24px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 1;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .modal-close {
+      background: var(--gray-100) !important;
+      color: var(--gray-600) !important;
+      width: 32px !important;
+      height: 32px !important;
+      border-radius: 50% !important;
+      font-size: 18px !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      box-shadow: none !important;
+      line-height: 1;
+    }
+
+    .modal-close:hover {
+      background: var(--gray-200) !important;
+    }
+
+    .modal-body {
+      padding: 20px 24px 28px;
+    }
+
+    .aid-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .aid-tab {
+      padding: 7px 14px;
+      border-radius: var(--r-full);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--gray-100);
+      color: var(--gray-600);
+      border: 1.5px solid transparent;
+      transition: all 0.15s;
+      width: auto !important;
+      margin: 0 !important;
+      box-shadow: none !important;
+    }
+
+    .aid-tab:hover {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .aid-tab.active {
+      background: var(--red-light);
+      color: var(--red);
+      border-color: rgba(220, 38, 38, 0.25);
+    }
+
+    .aid-panel {
+      display: none;
+    }
+
+    .aid-panel.active {
+      display: block;
+    }
+
+    .aid-step {
+      display: flex;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .aid-step:last-child {
+      border-bottom: none;
+    }
+
+    .aid-step-num {
+      width: 30px;
+      height: 30px;
+      background: var(--red);
+      color: white;
+      border-radius: 50%;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .aid-step-text {
+      flex: 1;
+    }
+
+    .aid-step-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .aid-step-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .aid-warning {
+      background: var(--amber-light);
+      border: 1px solid rgba(217, 119, 6, 0.25);
+      border-radius: var(--r-md);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: var(--amber);
+      font-weight: 600;
+    }
+
+    /* ══ OFFLINE BANNER ══ */
+    #offlineBanner {
+      display: none;
+      background: var(--amber);
+      color: white;
+      text-align: center;
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    /* ══ PWA INSTALL BANNER ══ */
+    #pwaInstallBanner {
+      display: none;
+      background: linear-gradient(135deg, #0f172a, #1a2a5e);
+      color: white;
+      padding: 14px 32px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    #pwaInstallBanner.show {
+      display: flex;
+    }
+
+    .pwa-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .pwa-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-pwa-install {
+      background: white !important;
+      color: var(--primary) !important;
+      font-size: 12px !important;
+      padding: 7px 16px !important;
+      width: auto !important;
+      margin: 0 !important;
+      box-shadow: none !important;
+      border-radius: var(--r-full) !important;
+    }
+
+    .btn-pwa-dismiss {
+      background: rgba(255, 255, 255, 0.15) !important;
+      color: rgba(255, 255, 255, 0.7) !important;
+      font-size: 12px !important;
+      padding: 7px 14px !important;
+      width: auto !important;
+      margin: 0 !important;
+      box-shadow: none !important;
+      border-radius: var(--r-full) !important;
+    }
+
+    /* ══ FOOTER ══ */
+    .footer {
+      background: var(--gray-900);
+      color: var(--gray-400);
+      padding: 40px 32px;
+      margin-top: 0;
+    }
+
+    [data-theme="dark"] .footer {
+      background: #060d19;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 32px;
+      max-width: 960px;
+      margin: auto;
+    }
+
+    .footer-brand {
+      font-size: 18px;
+      font-weight: 800;
+      color: white;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+
+    .footer-desc {
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--gray-500);
+    }
+
+    .footer-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gray-500);
+      margin-bottom: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: var(--gray-400);
+      transition: color 0.15s;
+    }
+
+    .footer-links a:hover {
+      color: white;
+    }
+
+    .footer-bottom {
+      max-width: 960px;
+      margin: 24px auto 0;
+      padding-top: 20px;
+      border-top: 1px solid var(--gray-800);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--gray-600);
+    }
+
+    /* ══ LOGOUT / USER CHIP ══ */
+    .btn-logout {
+      font-size: 12px !important;
+      font-weight: 700;
+      padding: 6px 14px !important;
+      border-radius: var(--r-full) !important;
+      background: var(--gray-100) !important;
+      color: var(--gray-600) !important;
+      border: 1px solid var(--border) !important;
+      cursor: pointer;
+      width: auto !important;
+      margin: 0 !important;
+      box-shadow: none !important;
+      transition: all 0.15s;
+    }
+
+    .btn-logout:hover {
+      background: var(--red-light) !important;
+      color: var(--red) !important;
+      border-color: rgba(220, 38, 38, 0.3) !important;
+      transform: none !important;
+    }
+
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--primary-light);
+      border: 1px solid rgba(24, 71, 201, 0.15);
+      border-radius: var(--r-full);
+      padding: 5px 12px 5px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .user-chip-avatar {
+      width: 22px;
+      height: 22px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: white;
+      font-weight: 800;
+    }
+
+
+    /* ══ INPUTS ══ */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gray-600);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="time"],
+    input[type="tel"],
+    input[type="email"],
+    input[type="search"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--r-md);
+      font-size: 14px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--card-bg);
+      transition: all 0.15s;
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(24, 71, 201, 0.1);
+    }
+
+    /* ══ RESPONSIVE DESIGN FOR ALL DEVICES ══ */
+    @media (max-width: 1024px) {
+
+      .container,
+      .hero-grid,
+      .footer-grid {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .top-bar {
+        padding: 8px 16px;
+      }
+
+      .navbar {
+        padding: 0 16px;
+        height: 60px;
+      }
+
+      .navbar-nav {
+        display: none;
+      }
+
+      .hero {
+        padding: 40px 20px 56px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 32px;
+      }
+
+      .container {
+        padding: 20px 16px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .quick-action-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+
+      .emergency-strip {
+        padding: 12px 16px;
+      }
+
+      .hero-stats {
+        display: none;
+      }
+
+      .trust-bar {
+        gap: 14px;
+        padding: 12px 16px;
+      }
+
+      .beds-bar-wrap {
+        width: 90px;
+      }
+
+      .vitals-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 700px) {
+      #chatWindow {
+        width: calc(100vw - 28px);
+        right: 14px;
+        bottom: 90px;
+      }
+
+      #chatFab {
+        bottom: 20px;
+        right: 16px;
+      }
+
+      .hero h1 {
+        font-size: 28px;
+      }
+
+      .emergency-strip {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .weather-aqi-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .top-bar {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 8px;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .vitals-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .quick-action-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 20px 16px;
+      }
+
+      .top-bar-divider {
+        display: none;
+      }
+
+      .top-bar-left,
+      .top-bar-right {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+    }
+
+    /* ══ SCROLL REVEAL ANIMATION ══ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- OFFLINE BANNER -->
+  <div id="offlineBanner">⚠️ You're offline — Showing cached data. Core features still available.</div>
+
+  <!-- PWA INSTALL BANNER -->
+  <div id="pwaInstallBanner">
+    <div class="pwa-text">📲 Install HealthCare+ on your home screen for instant offline access</div>
+    <div class="pwa-actions">
+      <button class="btn-pwa-install" id="pwaInstallBtn">Install App</button>
+      <button class="btn-pwa-dismiss" id="pwaDismissBtn">Not now</button>
+    </div>
+  </div>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <span>📍 India</span>
+      <div class="top-bar-divider"></div>
+      <span>Available 24/7 · Emergency Ready</span>
+      <div class="top-bar-divider"></div>
+      <span id="liveClock">--:--:--</span>
+    </div>
+    <div class="top-bar-right">
+      <a href="tel:108">📞 108 — Ambulance</a>
+      <div class="top-bar-divider"></div>
+      <a href="tel:102">🚑 102 — National</a>
+      <div class="top-bar-divider"></div>
+      <a href="tel:112">🆘 112 — Police</a>
+    </div>
+  </div>
+
+  <!-- EMERGENCY STRIP -->
+  <div class="emergency-strip">
+    <div class="emergency-strip-text">⚡ For life-threatening emergencies call <a href="tel:108">108</a> immediately or
+      tap the SOS button below</div>
+    <a href="tel:108"
+      style="background:rgba(255,255,255,0.18);color:white;padding:7px 18px;border-radius:9999px;font-size:12px;font-weight:800;border:1px solid rgba(255,255,255,0.3);">Call
+      108 Now</a>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="navbar-brand">
+      <div class="brand-icon">🏥</div>
+      <div>
+        <div class="brand-name">Health<span>Care</span>+</div>
+        <div class="brand-tagline">Emergency Assistant</div>
+      </div>
+    </div>
+    <div class="navbar-nav">
+      <a href="index.html" class="nav-link active" aria-current="page">Home</a>
+      <a href="hospitals.html" class="nav-link">Hospitals</a>
+      <a href="profile.html" class="nav-link">My Profile</a>
+      <a href="reminder.html" class="nav-link">Reminders</a>
+      <a href="report-analyzer.html" class="nav-link">Report Analyzer</a>
+    </div>
+    <div class="navbar-actions">
+      <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle dark/light mode"
+        aria-label="Toggle theme">🌙</button>
+      <button class="lang-toggle" id="langToggle" onclick="toggleLanguage()">🇮🇳 हिंदी</button>
+      <a href="tel:108"><button class="btn btn-danger btn-sm">📞 108</button></a>
+      <button class="btn-logout" onclick="handleLogout()">Sign Out</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Hero section">
+    <div class="hero-particles" id="heroParticles"></div>
+    <div class="hero-grid">
+      <div>
+        <div class="hero-badge"><span class="hero-badge-dot"></span> Live Emergency Support</div>
+        <h1>We care about<br><em>your health</em></h1>
+        <p class="hero-desc" data-i18n="heroSub">Instant SOS alerts, nearby hospitals, and your personal medical record
+          — all in one bilingual platform built for India.</p>
+        <div class="hero-actions">
+          <a href="#sos-section"><button class="btn btn-danger btn-lg">🚨 SOS Emergency</button></a>
+          <a href="hospitals.html"><button class="btn btn-outline btn-lg"
+              style="color:white;border-color:rgba(255,255,255,0.4);">🏥 Find Hospitals</button></a>
+          <button class="btn btn-lg"
+            style="background:rgba(255,255,255,0.12);color:white;border:1px solid rgba(255,255,255,0.25);"
+            onclick="document.getElementById('chatFab').click()">🤖 Ask AI</button>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat-card">
+          <div class="hero-stat-number">24/7</div>
+          <div class="hero-stat-label">Always Available</div>
+        </div>
+        <div class="hero-stat-card">
+          <div class="hero-stat-number" id="heroStatBeds">5+</div>
+          <div class="hero-stat-label">Hospitals Live</div>
+        </div>
+        <div class="hero-stat-card">
+          <div class="hero-stat-number">EN/हि</div>
+          <div class="hero-stat-label">Bilingual</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar" role="complementary" aria-label="Trust indicators">
+    <div class="trust-item">
+      <div class="trust-icon">🔒</div> Secure Health Data
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">📍</div> Location-Based Help
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">🌐</div> English + हिंदी
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">🔔</div> Medicine Reminders
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">📴</div> Works Offline
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">🩺</div> First-Aid Guide
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon">🤖</div> AI Health Assistant
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="container" role="main">
+
+    <!-- STATS -->
+    <div class="stats-grid">
+      <div class="stat-card reveal">
+        <div class="stat-number" id="statHospitals">5+</div>
+        <div class="stat-label">Hospitals Live</div>
+      </div>
+      <div class="stat-card reveal" style="animation-delay:0.07s">
+        <div class="stat-number">1-Tap</div>
+        <div class="stat-label">SOS Alert</div>
+      </div>
+      <div class="stat-card reveal" style="animation-delay:0.14s">
+        <div class="stat-number">100+</div>
+        <div class="stat-label">AI Health Topics</div>
+      </div>
+      <div class="stat-card reveal" style="animation-delay:0.21s">
+        <div class="stat-number">∞</div>
+        <div class="stat-label">Reminders</div>
+      </div>
+    </div>
+
+    <!-- HEALTH TIP OF THE DAY -->
+    <div class="health-tip-card reveal" id="healthTipCard">
+      <div class="tip-label">💡 Health Tip of the Day</div>
+      <div class="tip-text" id="tipText">Loading tip...</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;">
+        <div class="tip-category" id="tipCategory">🩺 General</div>
+        <div class="tip-nav" id="tipNav"></div>
+      </div>
+    </div>
+
+    <!-- SOS CARD -->
+    <div class="card reveal" id="sos-section">
+      <div class="card-header">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="card-icon card-icon-red">🚨</div>
+          <div>
+            <div class="card-title" data-i18n="emergencyCard">Emergency SOS</div>
+            <div class="card-subtitle" data-i18n="emergencySubtitle">Tap instantly — or say "Help Help"</div>
+          </div>
+        </div>
+        <span class="badge badge-red">● Live</span>
+      </div>
+
+      <div class="sos-zone">
+        <div class="sos-ring-outer">
+          <button id="sosBtn" class="sos-btn" aria-label="Trigger SOS Emergency">
+            <span class="sos-btn-icon">🚨</span>
+            <span class="sos-btn-label">SOS</span>
+            <span class="sos-btn-sub">TAP FOR HELP</span>
+          </button>
+        </div>
+        <p id="sosMessage"></p>
+        <p id="lastSOS" class="last-sos-time"></p>
+      </div>
+
+      <!-- Voice SOS -->
+      <div class="voice-sos-row">
+        <div class="voice-indicator" id="voiceIndicator"></div>
+        <div class="voice-text" id="voiceText">Say <strong>"Help Help"</strong> to trigger SOS hands-free</div>
+        <button class="voice-toggle" id="voiceToggleBtn" onclick="toggleVoiceSOS()">🎙️ Enable Voice</button>
+      </div>
+
+      <!-- Shake SOS -->
+      <div class="voice-sos-row" style="margin-top:10px;">
+        <div class="voice-indicator" id="shakeIndicator"></div>
+        <div class="voice-text" id="shakeText">Shake detection off. Enable to trigger SOS on strong shake.</div>
+        <button class="voice-toggle" id="shakeToggleBtn" onclick="toggleShakeSOS()">📳 Enable Shake</button>
+      </div>
+
+      <!-- Blood Donor Toggle -->
+      <div class="donor-row">
+        <span class="donor-icon">🩸</span>
+        <div class="donor-text">
+          <div class="donor-title">Available for Blood Donation</div>
+          <div class="donor-sub" id="donorSubtext">Toggle on to help others in need nearby</div>
+        </div>
+        <label class="toggle-switch" aria-label="Blood donor toggle">
+          <input type="checkbox" id="donorToggle" onchange="toggleDonorStatus()">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <!-- Action Buttons -->
+      <div style="display:flex;gap:10px;margin-top:18px;">
+        <a href="tel:108" style="flex:1;">
+          <button class="btn btn-danger btn-full">📞 Call 108 — Ambulance</button>
+        </a>
+        <button class="btn btn-ghost btn-full" onclick="openFirstAid()" style="flex:1;">🩺 First Aid Guide</button>
+      </div>
+    </div>
+
+    <!-- HEALTH VITALS CARD -->
+    <div class="card reveal" id="vitals-section">
+      <div class="card-header">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="card-icon card-icon-red">❤️</div>
+          <div>
+            <div class="card-title">Health Vitals Snapshot</div>
+            <div class="card-subtitle">Simulated · Connect device for real data</div>
+          </div>
+        </div>
+        <span class="badge badge-blue" id="vitalsTimeBadge">● Live</span>
+      </div>
+      <div class="vitals-grid">
+        <div class="vital-card vc-heart">
+          <div class="vital-icon">❤️</div>
+          <div class="vital-value" id="vitalHR">72</div>
+          <div class="vital-label">BPM</div>
+          <div class="vital-status vs-normal" id="vitalHRStatus">Normal</div>
+        </div>
+        <div class="vital-card vc-bp">
+          <div class="vital-icon">🫀</div>
+          <div class="vital-value" id="vitalBP">120/80</div>
+          <div class="vital-label">Blood Pressure</div>
+          <div class="vital-status vs-normal" id="vitalBPStatus">Normal</div>
+        </div>
+        <div class="vital-card vc-spo2">
+          <div class="vital-icon">🫁</div>
+          <div class="vital-value" id="vitalSpO2">98%</div>
+          <div class="vital-label">SpO₂</div>
+          <div class="vital-status vs-normal" id="vitalSpO2Status">Normal</div>
+        </div>
+      </div>
+      <p style="font-size:11px;color:var(--text-muted);margin-top:12px;text-align:center;">⚠️ This is a simulation.
+        Visit a healthcare provider for accurate readings.</p>
+    </div>
+
+    <!-- SYMPTOM CHECKER -->
+    <div class="card reveal" id="symptom-section">
+      <div class="card-header">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="card-icon card-icon-amber">🔍</div>
+          <div>
+            <div class="card-title">Quick Symptom Checker</div>
+            <div class="card-subtitle">Select your symptoms for guidance</div>
+          </div>
+        </div>
+        <span class="badge badge-amber">AI Guided</span>
+      </div>
+      <div class="symptom-chips" id="symptomChips">
+        <button class="symptom-chip" onclick="toggleSymptom(this,'Fever',1)">🌡️ Fever</button>
+        <button class="symptom-chip" onclick="toggleSymptom(this,'Chest Pain',3)">💔 Chest Pain</button>
+        <button class="symptom-chip" onclick="toggleSymptom(this,'Headache',1)">🤕 Headache</button>
+        <button class="symptom-chip" onclick="toggleSymptom(this,'Breathlessness',3)">😮‍💨 Breathlessness</button>
+        <button class="symptom-chip" onclick="toggleSymptom(this,'Nausea',1)">🤢 Nausea</button>
+        <button class="symptom-chip" onclick="toggleSymptom(this,'Vomiting',2)">🤮 Vomiting</button>
+        <button class="symptom-chip" onclick="toggleSymptom(this,'Abdominal Pain',2)">🫃 Abdominal Pain</button>
+        <button class="symptom-chip" onclick="toggleSymptom(this,'Dizziness',2)">💫 Dizziness</button>
+        <button class="symptom-chip" onclick="toggleSymptom(this,'Blurred Vision',3)">👁️ Blurred Vision</button>
+        <button class="symptom-chip" onclick="toggleSymptom(this,'Cough',1)">😷 Cough</button>
+        <button class="symptom-chip" onclick="toggleSymptom(this,'Sweating',2)">💧 Sweating</button>
+        <button class="symptom-chip" onclick="toggleSymptom(this,'Numbness',3)">⚡ Numbness/Tingling</button>
+        <button class="symptom-chip" onclick="toggleSymptom(this,'Fainting',3)">😵 Fainting/Collapse</button>
+        <button class="symptom-chip" onclick="toggleSymptom(this,'High Fever',2)">🔥 High Fever (>103°F)</button>
+        <button class="symptom-chip" onclick="toggleSymptom(this,'Rash',1)">🩺 Rash/Skin Change</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="symptom-check-btn" onclick="checkSymptoms()">🔍 Analyse Symptoms</button>
+        <button class="symptom-clear-btn" onclick="clearSymptoms()">✕ Clear</button>
+      </div>
+      <div class="symptom-result" id="symptomResult"></div>
+    </div>
+
+    <!-- WEATHER & AQI -->
+    <div class="card reveal" id="weather-section">
+      <div class="card-header">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="card-icon card-icon-teal">🌤️</div>
+          <div>
+            <div class="card-title">Weather & Air Quality</div>
+            <div class="card-subtitle">Health impact based on local conditions</div>
+          </div>
+        </div>
+        <span class="badge badge-blue" id="weatherBadge">● Updated</span>
+      </div>
+      <div class="weather-aqi-grid">
+        <div class="weather-box">
+          <div class="weather-top">
+            <div class="weather-emoji" id="weatherEmoji">⛅</div>
+            <div>
+              <div class="weather-temp" id="weatherTemp">28°C</div>
+              <div class="weather-desc" id="weatherDesc">Partly Cloudy · Patna, Bihar</div>
+            </div>
+          </div>
+          <div style="margin-top:10px;font-size:12px;color:var(--text-muted);font-weight:600;" id="weatherAdvice">
+            🌡️ Stay hydrated. Avoid outdoor activity 12pm–3pm.
+          </div>
+        </div>
+        <div class="weather-box">
+          <div
+            style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:6px;">
+            Air Quality Index</div>
+          <div class="aqi-value" id="aqiValue">142</div>
+          <div style="font-size:13px;font-weight:700;margin-top:2px;" id="aqiLabel">Unhealthy for Sensitive Groups</div>
+          <div class="aqi-advice" id="aqiAdvice">😷 Wear a mask outdoors. Asthmatics & elderly should limit outdoor
+            activity.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EMERGENCY CONTACTS QUICK DIAL -->
+    <div class="card reveal" id="emergency-contacts-section">
+      <div class="card-header">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="card-icon card-icon-green">📞</div>
+          <div>
+            <div class="card-title">Emergency Contacts</div>
+            <div class="card-subtitle">Quick dial from your medical profile</div>
+          </div>
+        </div>
+        <a href="profile.html"><span class="badge badge-blue">Edit →</span></a>
+      </div>
+      <div class="ec-grid" id="ecGrid">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+
+
+    <!-- QUICK ACCESS -->
+    <div class="card reveal" id="quick-access">
+      <div class="card-header">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="card-icon card-icon-blue">⚡</div>
+          <div>
+            <div class="card-title" data-i18n="servicesCard">Quick Access</div>
+            <div class="card-subtitle" data-i18n="servicesSubtitle">Everything you need in one place</div>
+          </div>
+        </div>
+      </div>
+      <div class="quick-action-grid">
+        <a href="profile.html" class="quick-action">
+          <div class="qa-icon">👤</div>
+          <div class="qa-text">
+            <div class="qa-title" data-i18n="profileBtn">Medical Profile</div>
+            <div class="qa-sub">Blood, allergies, contact</div>
+          </div>
+          <span class="qa-arrow">›</span>
+        </a>
+        <a href="hospitals.html" class="quick-action">
+          <div class="qa-icon">🏥</div>
+          <div class="qa-text">
+            <div class="qa-title" data-i18n="hospitalsBtn">Nearby Hospitals</div>
+            <div class="qa-sub">Find help fast</div>
+          </div>
+          <span class="qa-arrow">›</span>
+        </a>
+        <a href="reminder.html" class="quick-action">
+          <div class="qa-icon">💊</div>
+          <div class="qa-text">
+            <div class="qa-title" data-i18n="reminderBtn">Medicine Reminder</div>
+            <div class="qa-sub">Daily dose alerts</div>
+          </div>
+          <span class="qa-arrow">›</span>
+        </a>
+        <a href="javascript:void(0)" class="quick-action" onclick="openFirstAid()">
+          <div class="qa-icon">🩺</div>
+          <div class="qa-text">
+            <div class="qa-title">First Aid Guide</div>
+            <div class="qa-sub">CPR, choking, bleeding</div>
+          </div>
+          <span class="qa-arrow">›</span>
+        </a>
+        <a href="javascript:void(0)" class="quick-action"
+          onclick="document.getElementById('symptom-section').scrollIntoView({behavior:'smooth'})">
+          <div class="qa-icon">🔍</div>
+          <div class="qa-text">
+            <div class="qa-title">Symptom Checker</div>
+            <div class="qa-sub">AI-guided triage</div>
+          </div>
+          <span class="qa-arrow">›</span>
+        </a>
+        <a href="javascript:void(0)" class="quick-action" onclick="document.getElementById('chatFab').click()">
+          <div class="qa-icon">🤖</div>
+          <div class="qa-text">
+            <div class="qa-title">AI Health Chat</div>
+            <div class="qa-sub">Ask any health question</div>
+          </div>
+          <span class="qa-arrow">›</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- INFO CARD -->
+    <div class="card reveal" style="background:linear-gradient(135deg,#0f172a,#1a2a5e);border:none;color:white;">
+      <div style="display:flex;align-items:flex-start;gap:18px;">
+        <div style="font-size:38px;line-height:1;">💡</div>
+        <div>
+          <div style="font-size:16px;font-weight:800;margin-bottom:8px;letter-spacing:-0.02em;">Did you know?</div>
+          <div style="font-size:14px;opacity:0.8;line-height:1.75;">The first 10 minutes after an emergency are called
+            the <strong style="color:#93c5fd;">"Golden Period."</strong> Knowing basic first aid can <strong
+              style="color:#86efac;">double</strong> a person's chance of survival.</div>
+          <button onclick="openFirstAid()"
+            style="margin-top:14px;background:rgba(255,255,255,0.15)!important;color:white!important;border:1px solid rgba(255,255,255,0.25)!important;font-size:12px!important;padding:8px 18px!important;border-radius:var(--r-full)!important;width:auto!important;box-shadow:none!important;margin:14px 0 0!important;">Learn
+            First Aid →</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">🏥 HealthCare+</div>
+        <div class="footer-desc">A bilingual emergency healthcare assistant built for India. Works offline. Instant SOS,
+          hospital tracking, first-aid guidance, AI chat, and symptom checking.</div>
+      </div>
+      <div>
+        <div class="footer-title">Services</div>
+        <div class="footer-links">
+          <a href="profile.html">Medical Profile</a>
+          <a href="hospitals.html">Nearby Hospitals</a>
+          <a href="reminder.html">Medicine Reminder</a>
+          <a href="javascript:void(0)" onclick="openFirstAid()">First Aid Guide</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Emergency</div>
+        <div class="footer-links">
+          <a href="tel:108">📞 Ambulance: 108</a>
+          <a href="tel:102">🚑 National: 102</a>
+          <a href="tel:104">🏥 Health: 104</a>
+          <a href="tel:112">🆘 Police: 112</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Emergency Numbers</div>
+        <div class="footer-links">
+          <a href="tel:1800111565">☎️ Mental Health: 1800-111-565</a>
+          <a href="tel:1800180013">🔥 Fire: 101</a>
+          <a href="tel:1091">👩 Women Helpline: 1091</a>
+          <a href="tel:14416">💊 Child Helpline: 1098</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 HealthCare+ · Made with ❤️ for India</span>
+      <span>EN / हिंदी · Works Offline (PWA)</span>
+    </div>
+  </footer>
+
+  <!-- FIRST AID MODAL -->
+  <div class="modal-overlay" id="firstAidModal" role="dialog" aria-modal="true" aria-label="First Aid Guide">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">🩺 Emergency First Aid Guide</div>
+        <button class="modal-close" onclick="closeFirstAid()" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="aid-warning">⚠️ Call 108 immediately! These steps are for while help is on the way — they do not
+          replace professional care.</div>
+        <div class="aid-tabs">
+          <button class="aid-tab active" onclick="showAid('cpr',event)">❤️ CPR</button>
+          <button class="aid-tab" onclick="showAid('choking',event)">😮 Choking</button>
+          <button class="aid-tab" onclick="showAid('bleeding',event)">🩸 Bleeding</button>
+          <button class="aid-tab" onclick="showAid('burns',event)">🔥 Burns</button>
+          <button class="aid-tab" onclick="showAid('stroke',event)">🧠 Stroke</button>
+          <button class="aid-tab" onclick="showAid('fracture',event)">🦴 Fracture</button>
+          <button class="aid-tab" onclick="showAid('heartattack',event)">💔 Heart Attack</button>
+          <button class="aid-tab" onclick="showAid('snake',event)">🐍 Snake Bite</button>
+        </div>
+
+        <!-- CPR -->
+        <div class="aid-panel active" id="aid-cpr">
+          <div class="aid-step">
+            <div class="aid-step-num">1</div>
+            <div class="aid-step-text">
+              <div class="aid-step-title">Check Responsiveness</div>
+              <div class="aid-step-desc">Tap shoulders firmly and shout "Are you OK?" If no response, call 108
+                immediately.</div>
+            </div>
+          </div>
+          <div class="aid-step">
+            <div class="aid-step-num">2</div>
+            <div class="aid-step-text">
+              <div class="aid-step-title">Open the Airway</div>
+              <div class="aid-step-desc">Tilt head back gently, lift chin. Look, listen, and feel for breathing for no
+                more than 10 seconds.</div>
+            </div>
+          </div>
+          <div class="aid-step">
+            <div class="aid-step-num">3</div>
+            <div class="aid-step-text">
+              <div class="aid-step-title">Begin Chest Compressions</div>
+              <div class="aid-step-desc">Place heel of hand on center of chest. Push down hard and fast — 30
+                compressions at 100–120 per minute (to the beat of "Stayin' Alive").</div>
+            </div>
+          </div>
+          <div class="aid-step">
+            <div class="aid-step-num">4</div>
+            <div class="aid-step-text">
+              <div class="aid-step-title">Rescue Breaths (if trained)</div>
+              <div class="aid-step-desc">Pinch nose, seal mouth, give 2 gentle breaths. Each breath should make the
+                chest visibly rise.</div>
+            </div>
+          </div>
+          <div class="aid-step">
+            <div class="aid-step-num">5</div>
+            <div class="aid-step-text">
+              <div class="aid-step-title">Continue the Cycle</div>
+              <div class="aid-step-desc">Repeat 30:2 (compressions:breaths) until ambulance arrives or person shows
+                signs of life.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CHOKING -->
+        <div class="aid-panel" id="aid-choking">
+          <div class="aid-step">
+            <div class="aid-step-num">1</div>
+            <div class="aid-step-text">
+              <div class="aid-step-title">Assess the Situation</div>
+              <div class="aid-step-desc">Ask "Are you choking?" If they can speak or cough forcefully, encourage them to
+                keep coughing.</div>
+            </div>
+          </div>
+          <div class="aid-step">
+            <div class="aid-step-num">2</div>
+            <div class="aid-step-text">
+              <div class="aid-step-title">5 Back Blows</div>
+              <div class="aid-step-desc">Lean them forward, support chest. Deliver 5 firm slaps between shoulder blades
+                with the heel of your hand.</div>
+            </div>
+          </div>
+          <div class="aid-step">
+            <div class="aid-step-num">3</div>
+            <div class="aid-step-text">
+              <div class="aid-step-title">5 Abdominal Thrusts (Heimlich)</div>
+              <div class="aid-step-desc">Stand behind, make a fist just above navel, cover with other hand. Pull sharply
+                inward and upward 5 times.</div>
+            </div>
+          </div>
+          <div class="aid-step">
+            <div class="aid-step-num">4</div>
+            <div class="aid-step-text">
+              <div class="aid-step-title">Repeat Until Clear or Unconscious</div>
+              <div class="aid-step-desc">Alternate 5 back blows + 5 abdominal thrusts. If they lose consciousness, begin
+                CPR and call 108.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BLEEDING -->
+        <div class="aid-panel" id="aid-bleeding">
+          <div class="aid-step">
+            <div class="aid-step-num">1</div>
+            <div class="aid-step-text">
+              <div class="aid-step-title">Protect Yourself</div>
+              <div class="aid-step-desc">Use gloves or a plastic bag if available to avoid contact with blood.</div>
+            </div>
+          </div>
+          <div class="aid-step">
+            <div class="aid-step-num">2</div>
+            <div class="aid-step-text">
+              <div class="aid-step-title">Apply Direct Pressure</div>
+              <div class="aid-step-desc">Use a clean cloth or bandage. Press firmly on the wound — do not remove cloth
+                if it soaks through, add more on top.</div>
+            </div>
+          </div>
+          <div class="aid-step">
+            <div class="aid-step-num">3</div>
+            <div class="aid-step-text">
+              <div class="aid-step-title">Elevate if Possible</div>
+              <div class="aid-step-desc">Raise the bleeding limb above the level of the heart to slow blood flow (unless
+                fracture is suspected).</div>
+            </div>
+          </div>
+          <div class="aid-step">
+            <div class="aid-step-num">4</div>
+            <div class="aid-step-text">
+              <div class="aid-step-title">Keep Pressure & Call for Help</div>
+              <div class="aid-step-desc">Maintain pressure for at least 10 minutes. Do not release to check. Get them to
+                hospital immediately.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BURNS -->
+        <div class="aid-panel" id="aid-burns">
+          <div class="aid-step">
+            <div class="aid-step-num">1</div>
+            <div class="aid-step-text">
+              <div class="aid-step-title">Remove from Source</div>
+              <div class="aid-step-desc">Safely remove the person from heat, fire, or electrical source. Do NOT touch
+                live electrical sources.</div>
+            </div>
+          </div>
+          <div class="aid-step">
+            <div class="aid-step-num">2</div>
+            <div class="aid-step-text">
+              <div class="aid-step-title">Cool the Burn</div>
+              <div class="aid-step-desc">Run cool (not ice cold) running water over the burn for 20 minutes. This is the
+                single most important step.</div>
+            </div>
+          </div>
+          <div class="aid-step">
+            <div class="aid-step-num">3</div>
+            <div class="aid-step-text">
+              <div class="aid-step-title">Do NOT Use Ice, Butter, or Toothpaste</div>
+              <div class="aid-step-desc">These make burns worse. Only use cool running water or a clean, wet cloth.
+              </div>
+            </div>
+          </div>
+          <div class="aid-step">
+            <div class="aid-step-num">4</div>
+            <div class="aid-step-text">
+              <div class="aid-step-title">Cover and Seek Help</div>
+              <div class="aid-step-desc">Loosely cover with a clean, non-fluffy material (plastic wrap or clean bag). Go
+                to hospital for any burn larger than your palm.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STROKE -->
+        <div class="aid-panel" id="aid-stroke">
+          <div class="aid-step">
+            <div class="aid-step-num">1</div>
+            <div class="aid-step-text">
+              <div class="aid-step-title">Use the F.A.S.T. Test</div>
+              <div class="aid-step-desc"><strong>F</strong>ace drooping · <strong>A</strong>rm weakness ·
+                <strong>S</strong>peech difficulty · <strong>T</strong>ime to call 108. If ANY sign is present, act
+                immediately.
+              </div>
+            </div>
+          </div>
+          <div class="aid-step">
+            <div class="aid-step-num">2</div>
+            <div class="aid-step-text">
+              <div class="aid-step-title">Call 108 Immediately</div>
+              <div class="aid-step-desc">Note the exact time symptoms began — doctors need this to decide on treatment.
+                Every minute matters.</div>
+            </div>
+          </div>
+          <div class="aid-step">
+            <div class="aid-step-num">3</div>
+            <div class="aid-step-text">
+              <div class="aid-step-title">Keep Them Comfortable</div>
+              <div class="aid-step-desc">Help them sit or lie down safely. Do NOT give food, water, or any medication.
+                Loosen tight clothing.</div>
+            </div>
+          </div>
+          <div class="aid-step">
+            <div class="aid-step-num">4</div>
+            <div class="aid-step-text">
+              <div class="aid-step-title">If Unconscious — Recovery Position</div>
+              <div class="aid-step-desc">Gently roll onto their side, tilt head back to keep airway open. Monitor
+                breathing until help arrives.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FRACTURE -->
+        <div class="aid-panel" id="aid-fracture">
+          <div class="aid-step">
+            <div class="aid-step-num">1</div>
+            <div class="aid-step-text">
+              <div class="aid-step-title">Do Not Move the Person</div>
+              <div class="aid-step-desc">If you suspect a spine or neck injury, do not move them at all. Wait for
+                trained help.</div>
+            </div>
+          </div>
+          <div class="aid-step">
+            <div class="aid-step-num">2</div>
+            <div class="aid-step-text">
+              <div class="aid-step-title">Immobilize the Injury</div>
+              <div class="aid-step-desc">Support the broken limb in the position found. Use a makeshift splint (rolled
+                newspaper, stick) padded with cloth.</div>
+            </div>
+          </div>
+          <div class="aid-step">
+            <div class="aid-step-num">3</div>
+            <div class="aid-step-text">
+              <div class="aid-step-title">Apply Ice if Available</div>
+              <div class="aid-step-desc">Wrap ice in cloth and apply to the injury to reduce swelling. Never apply ice
+                directly to skin.</div>
+            </div>
+          </div>
+          <div class="aid-step">
+            <div class="aid-step-num">4</div>
+            <div class="aid-step-text">
+              <div class="aid-step-title">Treat for Shock</div>
+              <div class="aid-step-desc">Keep person warm and calm. If bleeding from fracture, apply gentle pressure
+                around (not on) the wound. Get to hospital.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- HEART ATTACK -->
+        <div class="aid-panel" id="aid-heartattack">
+          <div class="aid-step">
+            <div class="aid-step-num">1</div>
+            <div class="aid-step-text">
+              <div class="aid-step-title">Recognize the Signs</div>
+              <div class="aid-step-desc">Severe chest pressure/pain, pain radiating to left arm or jaw, sweating,
+                nausea, breathlessness. Act immediately — do not wait.</div>
+            </div>
+          </div>
+          <div class="aid-step">
+            <div class="aid-step-num">2</div>
+            <div class="aid-step-text">
+              <div class="aid-step-title">Call 108 NOW</div>
+              <div class="aid-step-desc">Call ambulance immediately. Every second of delay increases heart damage. Do
+                not drive yourself to hospital.</div>
+            </div>
+          </div>
+          <div class="aid-step">
+            <div class="aid-step-num">3</div>
+            <div class="aid-step-text">
+              <div class="aid-step-title">Give Aspirin if Available</div>
+              <div class="aid-step-desc">If not allergic, give 300mg aspirin to chew (not swallow whole). This can
+                reduce heart damage significantly.</div>
+            </div>
+          </div>
+          <div class="aid-step">
+            <div class="aid-step-num">4</div>
+            <div class="aid-step-text">
+              <div class="aid-step-title">Keep Comfortable & Monitor</div>
+              <div class="aid-step-desc">Sit or lie comfortably with knees bent. Loosen tight clothing. Stay calm. If
+                they stop breathing, begin CPR immediately.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SNAKE BITE -->
+        <div class="aid-panel" id="aid-snake">
+          <div class="aid-step">
+            <div class="aid-step-num">1</div>
+            <div class="aid-step-text">
+              <div class="aid-step-title">Move Away & Call 108</div>
+              <div class="aid-step-desc">Get away from the snake. Call 108 immediately. Try to note the snake's
+                appearance (do NOT try to catch it).</div>
+            </div>
+          </div>
+          <div class="aid-step">
+            <div class="aid-step-num">2</div>
+            <div class="aid-step-text">
+              <div class="aid-step-title">Keep Still & Calm</div>
+              <div class="aid-step-desc">Immobilize the bitten limb at or below heart level. Keep patient as still as
+                possible — movement speeds venom spread.</div>
+            </div>
+          </div>
+          <div class="aid-step">
+            <div class="aid-step-num">3</div>
+            <div class="aid-step-text">
+              <div class="aid-step-title">DO NOT: Cut, Suck, or Tourniquet</div>
+              <div class="aid-step-desc">Never cut the bite, suck the venom, apply ice, or use a tourniquet — these are
+                dangerous myths that cause more harm.</div>
+            </div>
+          </div>
+          <div class="aid-step">
+            <div class="aid-step-num">4</div>
+            <div class="aid-step-text">
+              <div class="aid-step-title">Remove Tight Items & Monitor</div>
+              <div class="aid-step-desc">Remove jewelry near bite site (swelling expected). Watch for breathing changes,
+                drowsiness, or swelling. Get to hospital URGENTLY — antivenin is the only cure.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    // ============================================================
+    // 🕐 LIVE CLOCK
+    // ============================================================
+    function updateClock() {
+      const el = document.getElementById("liveClock");
+      if (el) {
+        const now = new Date();
+        el.textContent = now.toLocaleTimeString("en-IN", { hour12: true });
+      }
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // ============================================================
+    // 🌐 LANGUAGE SYSTEM
+    // ============================================================
+    const translations = {
+      en: {
+        heroSub: "Instant SOS alerts, nearby hospitals, and your personal medical record — all in one bilingual platform built for India.",
+        emergencyCard: "Emergency SOS",
+        emergencySubtitle: "Tap instantly — or say \"Help Help\"",
+        servicesCard: "Quick Access",
+        servicesSubtitle: "Everything you need in one place",
+        profileBtn: "Medical Profile",
+        hospitalsBtn: "Nearby Hospitals",
+        reminderBtn: "Medicine Reminder",
+        sosTriggered: "🚨 Emergency Triggered!",
+        sosLocation: "📍 Locating you...",
+        lastSOS: "Last SOS",
+        donorOn: "You're listed as available for blood donation 🩸",
+        donorOff: "Toggle on to help others in need nearby"
+      },
+      hi: {
+        heroSub: "आपातकालीन सहायता, मेडिकल रिकॉर्ड और नज़दीकी अस्पताल — एक ही जगह।",
+        emergencyCard: "आपातकालीन SOS",
+        emergencySubtitle: "तुरंत दबाएं — या \"Help Help\" बोलें",
+        servicesCard: "त्वरित पहुँच",
+        servicesSubtitle: "सब कुछ एक ही जगह",
+        profileBtn: "मेडिकल प्रोफ़ाइल",
+        hospitalsBtn: "नज़दीकी अस्पताल",
+        reminderBtn: "दवाई रिमाइंडर",
+        sosTriggered: "🚨 आपातकाल शुरू हुआ!",
+        sosLocation: "📍 आपकी लोकेशन खोजी जा रही है...",
+        lastSOS: "अंतिम SOS",
+        donorOn: "आप रक्तदान के लिए उपलब्ध हैं 🩸",
+        donorOff: "पास के ज़रूरतमंदों की मदद के लिए चालू करें"
+      }
+    };
+    let currentLang = localStorage.getItem("lang") || "en";
+    function t(key) { return translations[currentLang][key] || translations["en"][key] || key; }
+    function applyLanguage() {
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        el.textContent = t(el.getAttribute("data-i18n"));
+      });
+      const toggleBtn = document.getElementById("langToggle");
+      if (toggleBtn) toggleBtn.textContent = currentLang === "en" ? "🇮🇳 हिंदी" : "🇬🇧 English";
+      const donorToggle = document.getElementById("donorToggle");
+      if (donorToggle) {
+        document.getElementById("donorSubtext").textContent = donorToggle.checked ? t("donorOn") : t("donorOff");
+      }
+    }
+    function toggleLanguage() {
+      currentLang = currentLang === "en" ? "hi" : "en";
+      localStorage.setItem("lang", currentLang);
+      applyLanguage();
+    }
+    window.toggleLanguage = toggleLanguage;
+
+    // ============================================================
+    // 🌙 DARK MODE TOGGLE
+    // ============================================================
+    function toggleTheme() {
+      const html = document.documentElement;
+      const current = html.getAttribute("data-theme");
+      const next = current === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      localStorage.setItem("hcTheme", next);
+      const btn = document.getElementById("themeToggle");
+      if (btn) btn.textContent = next === "dark" ? "☀️" : "🌙";
+    }
+    window.toggleTheme = toggleTheme;
+    // Set initial icon
+    (function () {
+      const theme = localStorage.getItem("hcTheme") || "light";
+      const btn = document.getElementById("themeToggle");
+      if (btn) btn.textContent = theme === "dark" ? "☀️" : "🌙";
+    })();
+
+    // ============================================================
+    // ✨ HERO PARTICLES
+    // ============================================================
+    (function createParticles() {
+      const container = document.getElementById("heroParticles");
+      if (!container) return;
+      for (let i = 0; i < 18; i++) {
+        const p = document.createElement("div");
+        p.className = "hero-particle";
+        const size = Math.random() * 60 + 10;
+        p.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random() * 100}%;
+      animation-duration:${Math.random() * 12 + 8}s;
+      animation-delay:${Math.random() * 8}s;
+      opacity:${Math.random() * 0.5 + 0.05};
+    `;
+        container.appendChild(p);
+      }
+    })();
+
+    // ============================================================
+    // 💡 HEALTH TIPS
+    // ============================================================
+    const healthTips = [
+      { text: "Drink at least 8 glasses (2L) of water daily. Dehydration reduces blood pressure, causes headaches, and impairs brain function.", category: "💧 Hydration" },
+      { text: "The golden hour: for heart attacks, strokes, and trauma — getting medical help within 60 minutes dramatically improves survival and recovery.", category: "⏱️ Emergency" },
+      { text: "Check your blood pressure regularly. High BP (>140/90) is called the 'silent killer' because it shows no symptoms until serious damage occurs.", category: "❤️ Heart Health" },
+      { text: "Wash your hands for 20+ seconds with soap. This single habit prevents 80% of common infectious diseases including flu and food poisoning.", category: "🧼 Hygiene" },
+      { text: "For diabetics: Always carry glucose tablets or sweets. Hypoglycemia (low blood sugar) symptoms include trembling, sweating, and confusion.", category: "🩺 Diabetes" },
+      { text: "F.A.S.T. stroke test: Face drooping, Arm weakness, Speech difficulty, Time to call 108. Early treatment prevents permanent brain damage.", category: "🧠 Stroke" },
+      { text: "Never give aspirin to children under 16 with fever. It can cause Reye's syndrome, a rare but serious brain and liver condition.", category: "💊 Medicines" },
+      { text: "Sleep 7-9 hours. Chronic sleep deprivation increases risk of heart disease, type 2 diabetes, obesity, and mental health disorders.", category: "😴 Sleep" },
+      { text: "Chest pain + sweating + left arm pain = possible heart attack. Call 108 immediately. Do NOT drive yourself — ambulances save lives.", category: "💔 Heart Attack" },
+      { text: "AED (Automated Defibrillator) devices are available in many airports and malls in India. Anyone can use them — they give spoken instructions.", category: "🫀 CPR" },
+      { text: "For snake bites: Keep calm, immobilize the limb, call 108. Never cut, suck, or apply ice. Only antivenin can treat venomous bites.", category: "🐍 Snake Bite" },
+      { text: "Manage stress with 5-minute breathing exercises: inhale 4 seconds, hold 4, exhale 8. This activates the parasympathetic 'calm' system.", category: "🧘 Mental Health" },
+    ];
+    let currentTip = 0;
+    function renderTip() {
+      const tip = healthTips[currentTip];
+      document.getElementById("tipText").textContent = tip.text;
+      document.getElementById("tipCategory").textContent = tip.category;
+      const nav = document.getElementById("tipNav");
+      nav.innerHTML = healthTips.map((_, i) =>
+        `<button class="tip-dot${i === currentTip ? ' active' : ''}" onclick="goTip(${i})" aria-label="Tip ${i + 1}"></button>`
+      ).join("");
+    }
+    function goTip(i) { currentTip = i; renderTip(); }
+    window.goTip = goTip;
+    // Auto-advance tips
+    setInterval(() => { currentTip = (currentTip + 1) % healthTips.length; renderTip(); }, 8000);
+    renderTip();
+
+    // ============================================================
+    // 🚨 SOS BUTTON
+    // ============================================================
+    const sosBtn = document.getElementById("sosBtn");
+    const sosMsg = document.getElementById("sosMessage");
+    const lastSOSEl = document.getElementById("lastSOS");
+    if (sosBtn) sosBtn.addEventListener("click", triggerSOS);
+
+    let currentSOSTrigger = "manual";
+
+    async function triggerSOS() {
+      const user = JSON.parse(localStorage.getItem("userProfile") || "null");
+      const time = new Date().toLocaleString("en-IN");
+
+      sosBtn.style.animation = "sos-pulse 0.3s ease infinite";
+      if (sosMsg) {
+        sosMsg.classList.add("show");
+        sosMsg.innerHTML = `${t("sosTriggered")}<br>${user ? `👤 ${user.name} &nbsp;|&nbsp; 🩸 ${user.blood}` : ""}<br><small>${t("sosLocation")}</small>`;
+      }
+      if (lastSOSEl) lastSOSEl.textContent = `${t("lastSOS")}: ${time}`;
+
+      let locationText = "Location unavailable";
+      let mapsLink = "";
+
+      await new Promise(resolve => {
+        if (navigator.geolocation) {
+          navigator.geolocation.getCurrentPosition(pos => {
+            const lat = pos.coords.latitude.toFixed(5);
+            const lng = pos.coords.longitude.toFixed(5);
+            locationText = `Lat: ${lat}, Lng: ${lng}`;
+            mapsLink = `https://maps.google.com/?q=${lat},${lng}`;
+            resolve();
+          }, () => resolve(), { timeout: 6000 });
+        } else resolve();
+      });
+
+      if (sosMsg) {
+        sosMsg.innerHTML = `
+      ${t("sosTriggered")}<br>
+      ${user ? `👤 ${user.name} &nbsp;|&nbsp; 🩸 ${user.blood}` : ""}
+      <br><small>📍 ${locationText}</small>
+      ${mapsLink ? `<br><a href="${mapsLink}" target="_blank" style="color:var(--red);font-size:12px;font-weight:700;">🗺️ Open in Maps</a>` : ""}
+    `;
+      }
+
+      const payload = {
+        id: Date.now(), source: currentSOSTrigger,
+        time: new Date().toISOString(), displayTime: time,
+        location: locationText, mapsLink: mapsLink || "", user: user || null
+      };
+      localStorage.setItem("lastSOSData", JSON.stringify(payload));
+
+      if (user && user.contact) {
+        const phone = user.contact.replace(/\D/g, "");
+        const message = encodeURIComponent(
+          `🚨 EMERGENCY ALERT!\n${user.name} needs help!\n🩸 Blood Group: ${user.blood}\n📍 Location: ${locationText}\n${mapsLink ? `🗺️ Map: ${mapsLink}\n` : ""}⏰ Time: ${time}\nPlease respond immediately!`
+        );
+        setTimeout(() => { window.open(`https://wa.me/${phone}?text=${message}`, "_blank"); }, 800);
+      }
+      setTimeout(() => openFirstAid(), 1200);
+    }
+
+    // ============================================================
+    // 🎙️ VOICE SOS
+    // ============================================================
+    let voiceActive = false, recognition = null;
+
+    function toggleVoiceSOS() {
+      if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+        document.getElementById("voiceText").textContent = "⚠️ Voice recognition not supported. Try Chrome.";
+        return;
+      }
+      voiceActive ? stopVoiceSOS() : startVoiceSOS();
+    }
+
+    function startVoiceSOS() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      recognition = new SR();
+      recognition.continuous = true; recognition.interimResults = true;
+      recognition.lang = currentLang === "hi" ? "hi-IN" : "en-IN";
+      recognition.onstart = () => {
+        voiceActive = true;
+        document.getElementById("voiceIndicator").className = "voice-indicator listening";
+        document.getElementById("voiceText").innerHTML = '🎙️ Listening... say <strong>"Help Help"</strong>';
+        const btn = document.getElementById("voiceToggleBtn");
+        btn.textContent = "🔴 Stop Listening"; btn.classList.add("active");
+      };
+      recognition.onresult = (event) => {
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const tr = event.results[i][0].transcript.toLowerCase();
+          if (tr.includes("help help") || tr.includes("हेल्प हेल्प") || tr.includes("bachao") || tr.includes("बचाओ")) {
+            document.getElementById("voiceIndicator").className = "voice-indicator triggered";
+            document.getElementById("voiceText").innerHTML = "🚨 <strong>Voice SOS triggered!</strong>";
+            currentSOSTrigger = "voice"; triggerSOS(); currentSOSTrigger = "manual"; stopVoiceSOS();
+          }
+        }
+      };
+      recognition.onerror = () => { document.getElementById("voiceText").textContent = "Microphone error. Allow microphone access."; stopVoiceSOS(); };
+      recognition.onend = () => { if (voiceActive) recognition.start(); };
+      recognition.start();
+    }
+
+    function stopVoiceSOS() {
+      voiceActive = false;
+      if (recognition) { try { recognition.stop(); } catch (e) { } }
+      document.getElementById("voiceIndicator").className = "voice-indicator";
+      document.getElementById("voiceText").innerHTML = 'Say <strong>"Help Help"</strong> to trigger SOS hands-free';
+      const btn = document.getElementById("voiceToggleBtn");
+      btn.textContent = "🎙️ Enable Voice"; btn.classList.remove("active");
+    }
+    window.toggleVoiceSOS = toggleVoiceSOS;
+
+    // ============================================================
+    // 📳 SHAKE SOS
+    // ============================================================
+    let shakeActive = false, shakeLastMagnitude = 0, shakeLastTriggeredAt = 0, shakeListener = null;
+    const SHAKE_THRESHOLD = 18, SHAKE_COOLDOWN_MS = 12000;
+
+    function setShakeUI(state, text) {
+      const ind = document.getElementById("shakeIndicator");
+      const textEl = document.getElementById("shakeText");
+      const btn = document.getElementById("shakeToggleBtn");
+      if (!ind || !textEl || !btn) return;
+      ind.className = state === "triggered" ? "voice-indicator triggered" : state === "listening" ? "voice-indicator listening" : "voice-indicator";
+      textEl.innerHTML = text;
+      btn.textContent = shakeActive ? "🔴 Stop Shake" : "📳 Enable Shake";
+      btn.classList.toggle("active", shakeActive);
+    }
+
+    function handleDeviceMotion(event) {
+      const acc = event.accelerationIncludingGravity || event.acceleration;
+      if (!acc) return;
+      const x = Number(acc.x || 0), y = Number(acc.y || 0), z = Number(acc.z || 0);
+      const magnitude = Math.sqrt(x * x + y * y + z * z);
+      const delta = Math.abs(magnitude - shakeLastMagnitude);
+      shakeLastMagnitude = magnitude;
+      if (shakeActive && delta > 5 && delta <= SHAKE_THRESHOLD) {
+        setShakeUI("listening", `📳 Detected strength: ${Math.round(delta)}. Shake harder!`);
+      }
+      const now = Date.now();
+      if (delta > SHAKE_THRESHOLD && (now - shakeLastTriggeredAt) > SHAKE_COOLDOWN_MS) {
+        shakeLastTriggeredAt = now;
+        setShakeUI("triggered", "🚨 <strong>Shake SOS triggered!</strong>");
+        currentSOSTrigger = "shake";
+        triggerSOS().finally(() => {
+          currentSOSTrigger = "manual";
+          if (shakeActive) setTimeout(() => setShakeUI("listening", "📳 Shake active. Strong shake triggers SOS."), 2000);
+        });
+      }
+    }
+
+    function startShakeSOS() {
+      if (!("DeviceMotionEvent" in window)) { setShakeUI("idle", "⚠️ Shake detection not supported on this device."); return; }
+      shakeListener = handleDeviceMotion;
+      window.addEventListener("devicemotion", shakeListener);
+      shakeActive = true;
+      localStorage.setItem("shakeSOS", "true");
+      setShakeUI("listening", "📳 Shake active. Strong shake triggers SOS.");
+    }
+
+    function stopShakeSOS() {
+      if (shakeListener) { window.removeEventListener("devicemotion", shakeListener); shakeListener = null; }
+      shakeActive = false;
+      localStorage.setItem("shakeSOS", "false");
+      setShakeUI("idle", "Shake detection off. Turn on to trigger SOS on strong shake.");
+    }
+
+    async function toggleShakeSOS() {
+      if (shakeActive) { stopShakeSOS(); return; }
+      if (typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function") {
+        try {
+          const state = await DeviceMotionEvent.requestPermission();
+          if (state === "granted") startShakeSOS();
+          else setShakeUI("idle", "⚠️ Motion permission denied.");
+        } catch (e) { setShakeUI("idle", "⚠️ Could not request permission. Reload and try again."); }
+        return;
+      }
+      startShakeSOS();
+    }
+    window.toggleShakeSOS = toggleShakeSOS;
+
+    // ============================================================
+    // 🩸 BLOOD DONOR
+    // ============================================================
+    function toggleDonorStatus() {
+      const isOn = document.getElementById("donorToggle").checked;
+      localStorage.setItem("bloodDonor", isOn ? "true" : "false");
+      document.getElementById("donorSubtext").textContent = isOn ? t("donorOn") : t("donorOff");
+    }
+    window.toggleDonorStatus = toggleDonorStatus;
+
+    // ============================================================
+    // ❤️ VITALS SIMULATION
+    // ============================================================
+    function updateVitals() {
+      const hr = Math.floor(Math.random() * 20 + 65);
+      const sys = Math.floor(Math.random() * 20 + 112);
+      const dia = Math.floor(Math.random() * 10 + 76);
+      const spo2 = Math.floor(Math.random() * 4 + 96);
+
+      document.getElementById("vitalHR").textContent = hr;
+      document.getElementById("vitalBP").textContent = `${sys}/${dia}`;
+      document.getElementById("vitalSpO2").textContent = `${spo2}%`;
+
+      const hrStatus = document.getElementById("vitalHRStatus");
+      const bpStatus = document.getElementById("vitalBPStatus");
+      const spo2Status = document.getElementById("vitalSpO2Status");
+
+      hrStatus.textContent = hr < 60 ? "Low" : hr > 100 ? "High" : "Normal";
+      hrStatus.className = `vital-status ${hr < 60 || hr > 100 ? "vs-warning" : "vs-normal"}`;
+
+      bpStatus.textContent = sys > 140 ? "High" : sys < 90 ? "Low" : "Normal";
+      bpStatus.className = `vital-status ${sys > 140 || sys < 90 ? "vs-warning" : "vs-normal"}`;
+
+      spo2Status.textContent = spo2 < 94 ? "Low - seek help!" : spo2 < 96 ? "Borderline" : "Normal";
+      spo2Status.className = `vital-status ${spo2 < 94 ? "vs-danger" : spo2 < 96 ? "vs-warning" : "vs-normal"}`;
+
+      const now = new Date();
+      const timeBadge = document.getElementById("vitalsTimeBadge");
+      if (timeBadge) timeBadge.textContent = `● ${now.getHours()}:${String(now.getMinutes()).padStart(2, "0")}`;
+    }
+    updateVitals();
+    setInterval(updateVitals, 15000);
+
+    // ============================================================
+    // 🔍 SYMPTOM CHECKER
+    // ============================================================
+    const selectedSymptoms = new Map();
+    function toggleSymptom(btn, name, severity) {
+      if (selectedSymptoms.has(name)) {
+        selectedSymptoms.delete(name);
+        btn.classList.remove("selected", "danger-selected");
+      } else {
+        selectedSymptoms.set(name, severity);
+        btn.classList.add(severity >= 3 ? "danger-selected" : "selected");
+      }
+    }
+    function clearSymptoms() {
+      selectedSymptoms.clear();
+      document.querySelectorAll(".symptom-chip").forEach(c => c.classList.remove("selected", "danger-selected"));
+      const r = document.getElementById("symptomResult");
+      r.classList.remove("show", "level-low", "level-med", "level-high");
+    }
+    function checkSymptoms() {
+      if (selectedSymptoms.size === 0) {
+        const r = document.getElementById("symptomResult");
+        r.className = "symptom-result show level-low";
+        r.innerHTML = "ℹ️ Please select at least one symptom to get guidance.";
+        return;
+      }
+      const maxSeverity = Math.max(...selectedSymptoms.values());
+      const symptoms = [...selectedSymptoms.keys()];
+      const r = document.getElementById("symptomResult");
+      r.classList.add("show");
+
+      const dangerSymptoms = symptoms.filter(s => selectedSymptoms.get(s) >= 3);
+      const dangerMsg = dangerSymptoms.length > 0
+        ? `<br><br>🚨 <strong>URGENT:</strong> ${dangerSymptoms.join(", ")} can indicate a life-threatening condition. Call 108 or go to emergency immediately.`
+        : "";
+
+      if (maxSeverity >= 3) {
+        r.className = "symptom-result show level-high";
+        r.innerHTML = `🚨 <strong>Seek Emergency Care Now</strong><br><br>Your symptoms (${symptoms.join(", ")}) may indicate a serious condition requiring immediate medical attention. <strong>Call 108 immediately.</strong>${dangerMsg}`;
+      } else if (maxSeverity === 2) {
+        r.className = "symptom-result show level-med";
+        r.innerHTML = `⚠️ <strong>Consult a Doctor Soon</strong><br><br>Your symptoms (${symptoms.join(", ")}) suggest you should see a doctor within a few hours. Monitor closely and go to emergency if symptoms worsen. For hospital directions, use the Hospitals section.${dangerMsg}`;
+      } else {
+        r.className = "symptom-result show level-low";
+        r.innerHTML = `✅ <strong>Monitor at Home</strong><br><br>Your symptoms (${symptoms.join(", ")}) appear mild. Rest, stay hydrated, and use our Medicine Reminder for any prescribed medicines. Consult a doctor if symptoms persist over 48 hours.`;
+      }
+    }
+    window.toggleSymptom = toggleSymptom;
+    window.clearSymptoms = clearSymptoms;
+    window.checkSymptoms = checkSymptoms;
+
+    // ============================================================
+    // 🌤️ WEATHER & AQI (Simulated with India-realistic data)
+    // ============================================================
+    (function initWeather() {
+      const weathers = [
+        { emoji: "☀️", temp: 34, desc: "Sunny · Patna, Bihar", advice: "🌡️ Hot day! Stay hydrated. Avoid sun exposure 11am–4pm." },
+        { emoji: "⛅", temp: 28, desc: "Partly Cloudy · Patna, Bihar", advice: "😊 Pleasant day. Good for outdoor walks." },
+        { emoji: "🌧️", temp: 24, desc: "Rain · Patna, Bihar", advice: "☔ Rainy weather. Watch for waterborne diseases. Avoid standing water." },
+        { emoji: "🌫️", temp: 19, desc: "Foggy · Patna, Bihar", advice: "🌫️ Fog reduces visibility. Drive carefully. Asthmatics beware." },
+        { emoji: "🌩️", temp: 26, desc: "Thunderstorm · Patna, Bihar", advice: "⛈️ Stay indoors. Avoid trees and open areas." }
+      ];
+      const aqiData = [
+        { value: 45, label: "Good", cls: "aqi-good", advice: "✅ Air quality is good. Ideal for outdoor activities." },
+        { value: 107, label: "Moderate", cls: "aqi-moderate", advice: "⚠️ Moderate pollution. Sensitive groups may experience mild effects." },
+        { value: 168, label: "Unhealthy for Sensitive Groups", cls: "aqi-poor", advice: "😷 Wear a mask outdoors. Asthmatics & elderly should limit outdoor time." },
+        { value: 215, label: "Unhealthy", cls: "aqi-poor", advice: "🚫 High pollution! Minimize outdoor activity. Use air purifier indoors." }
+      ];
+      const w = weathers[Math.floor(Math.random() * weathers.length)];
+      const a = aqiData[Math.floor(Math.random() * aqiData.length)];
+      document.getElementById("weatherEmoji").textContent = w.emoji;
+      document.getElementById("weatherTemp").textContent = `${w.temp}°C`;
+      document.getElementById("weatherDesc").textContent = w.desc;
+      document.getElementById("weatherAdvice").textContent = w.advice;
+      const aqiEl = document.getElementById("aqiValue");
+      aqiEl.textContent = a.value;
+      aqiEl.className = `aqi-value ${a.cls}`;
+      document.getElementById("aqiLabel").textContent = a.label;
+      document.getElementById("aqiAdvice").textContent = a.advice;
+    })();
+
+    // ============================================================
+    // 📞 EMERGENCY CONTACTS QUICK DIAL
+    // ============================================================
+    function renderEmergencyContacts() {
+      const profile = JSON.parse(localStorage.getItem("userProfile") || "{}");
+      const container = document.getElementById("ecGrid");
+      if (!container) return;
+
+      const contacts = [];
+
+      // Pull from profile
+      if (profile.contact && profile.cName) {
+        contacts.push({ name: profile.cName, phone: profile.contact, relation: "Emergency Contact" });
+      }
+      if (profile.contact2 && profile.cName2) {
+        contacts.push({ name: profile.cName2, phone: profile.contact2, relation: "Secondary Contact" });
+      }
+
+      // Always include national hotlines
+      contacts.push({ name: "Ambulance", phone: "108", relation: "National Emergency", fixed: true });
+      contacts.push({ name: "National Helpline", phone: "102", relation: "Health Emergency", fixed: true });
+
+      if (contacts.filter(c => !c.fixed).length === 0) {
+        container.innerHTML = `
+      <div style="text-align:center;padding:18px;color:var(--text-muted);font-size:13px;font-weight:500;">
+        <div style="font-size:28px;margin-bottom:8px;">👤</div>
+        No personal contacts saved yet.<br>
+        <a href="profile.html" style="color:var(--primary);font-weight:700;">Set up your Medical Profile →</a>
+      </div>
+      ${contacts.filter(c => c.fixed).map(ec => ecCardHTML(ec)).join("")}
+    `;
+        return;
+      }
+      container.innerHTML = contacts.map(ecCardHTML).join("");
+    }
+
+    function ecCardHTML(ec) {
+      const initial = ec.name.charAt(0).toUpperCase();
+      const bg = ec.fixed ? "var(--red-light)" : "var(--primary-light)";
+      const color = ec.fixed ? "var(--red)" : "var(--primary)";
+      return `
+    <div class="ec-card">
+      <div class="ec-avatar" style="background:${bg};color:${color};">${initial}</div>
+      <div class="ec-info">
+        <div class="ec-name">${ec.name}</div>
+        <div class="ec-relation">${ec.relation} · ${ec.phone}</div>
+      </div>
+      <a href="tel:${ec.phone}" class="ec-call-btn">📞 Call</a>
+    </div>
+  `;
+    }
+
+    // ============================================================
+    // 🏥 LIVE HOSPITAL BEDS — Jamshedpur, Jharkhand
+    // Sorted by nearest distance. open/closed based on real hours.
+    // ============================================================
+
+    // Hours format: { alwaysOpen: true } OR { open: 8, close: 20 } (24h)
+    const hospitals = [
+      {
+        name: "Tata Main Hospital (TMH)",
+        type: "Govt-aided · Multi-specialty",
+        distKm: 1.2, dist: "1.2 km",
+        beds: 52, total: 80,
+        phone: "0657-2345678",
+        hours: { alwaysOpen: true },
+        address: "C Road, Bistupur, Jamshedpur",
+        emergency: true
+      },
+      {
+        name: "Brahmananda Narayana Multispeciality",
+        type: "Private · Multi-specialty",
+        distKm: 2.1, dist: "2.1 km",
+        beds: 34, total: 50,
+        phone: "0657-6687000",
+        hours: { alwaysOpen: true },
+        address: "Agrico, Jamshedpur",
+        emergency: true
+      },
+      {
+        name: "MGM Medical College & Hospital",
+        type: "Govt · Teaching Hospital",
+        distKm: 3.4, dist: "3.4 km",
+        beds: 18, total: 60,
+        phone: "0657-2320555",
+        hours: { alwaysOpen: true },
+        address: "Dimna Road, Mango, Jamshedpur",
+        emergency: true
+      },
+      {
+        name: "Manipal Tata Medical College",
+        type: "Private · Multi-specialty",
+        distKm: 4.5, dist: "4.5 km",
+        beds: 41, total: 55,
+        phone: "0657-6612000",
+        hours: { alwaysOpen: true },
+        address: "Baridih, Jamshedpur",
+        emergency: true
+      },
+      {
+        name: "Mercy Hospital",
+        type: "Private · General",
+        distKm: 5.3, dist: "5.3 km",
+        beds: 13, total: 30,
+        phone: "0657-2425100",
+        hours: { open: 7, close: 22 },
+        address: "Ram Mandir Area, Sakchi, Jamshedpur",
+        emergency: false
+      },
+      {
+        name: "Holy Cross Hospital",
+        type: "Mission · General",
+        distKm: 6.2, dist: "6.2 km",
+        beds: 8, total: 25,
+        phone: "0657-2440450",
+        hours: { open: 8, close: 20 },
+        address: "Sonari, Jamshedpur",
+        emergency: false
+      },
+      {
+        name: "RVS Hospital",
+        type: "Private · Multi-specialty",
+        distKm: 7.0, dist: "7.0 km",
+        beds: 22, total: 40,
+        phone: "0657-2380100",
+        hours: { alwaysOpen: true },
+        address: "Kadma, Jamshedpur",
+        emergency: true
+      }
+    ];
+
+    // Sort by nearest distance (already sorted, but ensured)
+    hospitals.sort((a, b) => a.distKm - b.distKm);
+
+    function isHospitalOpen(h) {
+      if (h.hours.alwaysOpen) return { open: true, label: "Open 24/7" };
+      const now = new Date();
+      const hour = now.getHours();
+      if (hour >= h.hours.open && hour < h.hours.close) {
+        return { open: true, label: `Open · Closes ${h.hours.close > 12 ? h.hours.close - 12 + "pm" : h.hours.close + "am"}` };
+      }
+      return { open: false, label: `Closed · Opens ${h.hours.open > 12 ? h.hours.open - 12 + "pm" : h.hours.open + "am"}` };
+    }
+
+    function getBedClass(b, t) { const p = b / t; return p > 0.4 ? "high" : p > 0.15 ? "med" : "low"; }
+    function getDotClass(b, t) { const p = b / t; return p > 0.4 ? "" : p > 0.15 ? "amber" : "red"; }
+    function getCardClass(b, t) { const p = b / t; return p <= 0.1 ? "critical" : p <= 0.2 ? "warning" : ""; }
+
+    function renderBeds() {
+      const container = document.getElementById("liveBedList");
+      if (!container) return;
+
+      container.innerHTML = hospitals.map((h, idx) => {
+        const pct = Math.round((h.beds / h.total) * 100);
+        const status = isHospitalOpen(h);
+        const openBadge = status.open
+          ? `<span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--green-light);color:var(--green);border:1px solid rgba(22,163,74,0.2);white-space:nowrap;">✅ ${status.label}</span>`
+          : `<span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--red-light);color:var(--red);border:1px solid rgba(220,38,38,0.2);white-space:nowrap;">❌ ${status.label}</span>`;
+        const emergencyBadge = h.emergency
+          ? `<span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--amber-light);color:var(--amber);border:1px solid rgba(217,119,6,0.2);margin-left:4px;">🚨 Emergency 24/7</span>`
+          : '';
+        const rankBadge = idx === 0
+          ? `<span style="font-size:9px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--primary);color:white;margin-left:4px;">📍 NEAREST</span>`
+          : '';
+
+        return `
+      <div class="hosp-live-card ${getCardClass(h.beds, h.total)}" style="flex-wrap:wrap;gap:10px;">
+        <div class="live-dot ${getDotClass(h.beds, h.total)}"></div>
+        <div class="hosp-name-row" style="min-width:0;">
+          <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;">
+            <span class="hosp-live-name">#${idx + 1} ${h.name}</span>${rankBadge}
+          </div>
+          <div class="hosp-live-type" style="margin-top:3px;">${h.type}</div>
+          <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:4px;">
+            ${openBadge}${emergencyBadge}
+          </div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">📍 ${h.address}</div>
+          <div style="margin-top:6px;"><a href="tel:${h.phone}" style="font-size:11px;font-weight:700;color:var(--primary);text-decoration:none;">📞 ${h.phone}</a></div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0;">
+          <div class="hosp-live-dist">${h.dist}</div>
+          <div class="beds-bar-wrap">
+            <div class="beds-label"><span>Beds</span><span style="font-weight:800;color:var(--text)">${h.beds}/${h.total}</span></div>
+            <div class="beds-bar"><div class="beds-fill ${getBedClass(h.beds, h.total)}" style="width:${pct}%"></div></div>
+          </div>
+          <a href="https://www.google.com/maps/search/${encodeURIComponent(h.name + ' Jamshedpur')}" target="_blank" style="font-size:11px;font-weight:700;color:white;background:var(--primary);padding:4px 10px;border-radius:999px;text-decoration:none;">🗺️ Directions</a>
+        </div>
+      </div>
+    `;
+      }).join("");
+    }
+
+    function simulateLiveUpdates() {
+      hospitals.forEach(h => {
+        h.beds = Math.max(0, Math.min(h.total, h.beds + Math.floor(Math.random() * 5) - 2));
+      });
+      renderBeds();
+      const badge = document.getElementById("liveTimeBadge");
+      if (badge) {
+        const now = new Date();
+        badge.textContent = `● Updated ${now.getHours()}:${String(now.getMinutes()).padStart(2, "0")}`;
+      }
+    }
+    renderBeds();
+    setInterval(simulateLiveUpdates, 30000);
+
+    // ============================================================
+    // 🩺 FIRST AID MODAL
+    // ============================================================
+    function openFirstAid() { document.getElementById("firstAidModal").classList.add("open"); document.body.style.overflow = "hidden"; }
+    function closeFirstAid() { document.getElementById("firstAidModal").classList.remove("open"); document.body.style.overflow = ""; }
+    function showAid(id, event) {
+      document.querySelectorAll(".aid-panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".aid-tab").forEach(t => t.classList.remove("active"));
+      document.getElementById("aid-" + id).classList.add("active");
+      if (event && event.target) event.target.classList.add("active");
+    }
+    document.getElementById("firstAidModal").addEventListener("click", function (e) { if (e.target === this) closeFirstAid(); });
+    window.openFirstAid = openFirstAid;
+    window.closeFirstAid = closeFirstAid;
+    window.showAid = showAid;
+
+    // ============================================================
+    // 📴 OFFLINE DETECTION
+    // ============================================================
+    function updateOnlineStatus() {
+      const banner = document.getElementById("offlineBanner");
+      if (banner) banner.style.display = navigator.onLine ? "none" : "block";
+    }
+    window.addEventListener("online", updateOnlineStatus);
+    window.addEventListener("offline", updateOnlineStatus);
+    updateOnlineStatus();
+
+    // ============================================================
+    // 📲 PWA
+    // ============================================================
+    let deferredPrompt = null;
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => { });
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault(); deferredPrompt = e;
+      document.getElementById("pwaInstallBanner").classList.add("show");
+    });
+    document.getElementById("pwaInstallBtn").addEventListener("click", async () => {
+      if (deferredPrompt) { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; }
+      document.getElementById("pwaInstallBanner").classList.remove("show");
+    });
+    document.getElementById("pwaDismissBtn").addEventListener("click", () => {
+      document.getElementById("pwaInstallBanner").classList.remove("show");
+    });
+
+    // ============================================================
+    // 🔐 AUTH
+    // ============================================================
+    function initAuth() {
+      const role = localStorage.getItem("hcRole");
+      const profile = JSON.parse(localStorage.getItem("userProfile") || "null");
+      const staffName = localStorage.getItem("hcStaffName");
+    }
+    function handleLogout() {
+      if (confirm("Sign out of HealthCare+?")) {
+        localStorage.removeItem("hcRole");
+        localStorage.removeItem("hcStaffName");
+        window.location.href = "login.html";
+      }
+    }
+    initAuth();
+    window.handleLogout = handleLogout;
+
+
+    // ============================================================
+    // 🎬 SCROLL REVEAL
+    // ============================================================
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); revealObserver.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+
+    // ============================================================
+    // 🔄 DOMContentLoaded
+    // ============================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      // Donor status
+      const saved = localStorage.getItem("bloodDonor") === "true";
+      const toggle = document.getElementById("donorToggle");
+      if (toggle) {
+        toggle.checked = saved;
+        document.getElementById("donorSubtext").textContent = saved ? t("donorOn") : t("donorOff");
+      }
+      // Shake SOS restore
+      if (localStorage.getItem("shakeSOS") === "true") startShakeSOS();
+      else setShakeUI("idle", "Shake detection off. Turn on to trigger SOS on strong shake.");
+      // Render contacts
+      renderEmergencyContacts();
+    });
+
+    applyLanguage();
+  </script>
+  <script src="js/chatbot.js"></script>
+</body>
+
+</html>

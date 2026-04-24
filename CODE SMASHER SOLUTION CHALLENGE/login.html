@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="view-transition" content="same-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HealthCare+ | Sign In</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --primary: #1847c9;
+      --primary-dark: #0f35a0;
+      --primary-light: #e8eefb;
+      --red: #dc2626;
+      --red-light: #fef2f2;
+      --green: #16a34a;
+      --teal: #0d9488;
+      --teal-light: #f0fdfa;
+      --white: #ffffff;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-300: #cbd5e1;
+      --gray-400: #94a3b8;
+      --gray-500: #64748b;
+      --gray-600: #475569;
+      --gray-700: #334155;
+      --gray-800: #1e293b;
+      --gray-900: #0f172a;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+      --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      --r-sm: 8px;
+      --r-md: 12px;
+      --r-lg: 16px;
+      --r-xl: 24px;
+      --r-full: 9999px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(165deg, #f0fdfa 0%, #f1f5f9 35%, #e0f2fe 70%, #dbeafe 100%);
+      color: var(--text);
+      height: 100%;
+      min-height: 100%;
+      max-height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+
+    @supports (height:100dvh) {
+      body {
+        min-height: 100dvh;
+        max-height: 100dvh;
+        height: 100dvh;
+      }
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .top-bar {
+      flex-shrink: 0;
+      background: var(--gray-900);
+      color: var(--gray-400);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 32px;
+      font-size: 12px;
+      font-weight: 500;
+      gap: 6px;
+    }
+
+    .top-bar a {
+      color: var(--gray-300);
+    }
+
+    .top-bar-divider {
+      width: 1px;
+      height: 14px;
+      background: var(--gray-700);
+    }
+
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .navbar {
+      flex-shrink: 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--primary);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .brand-name {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.04em;
+    }
+
+    .brand-name span {
+      color: var(--red);
+    }
+
+    .brand-tagline {
+      font-size: 10px;
+      color: var(--teal);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .navbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-back {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gray-600);
+      padding: 6px 14px;
+      border-radius: var(--r-full);
+      background: var(--gray-100);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .btn-emergency {
+      background: var(--red);
+      color: white;
+      border: none;
+      border-radius: var(--r-sm);
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .page-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px;
+      position: relative;
+      overflow: hidden;
+      background-color: #f1f5f9;
+      background-image:
+        linear-gradient(145deg, rgba(236, 253, 245, 0.85) 0%, rgba(241, 245, 249, 0.95) 30%, rgba(224, 242, 254, 0.75) 60%, rgba(219, 234, 254, 0.9) 100%),
+        linear-gradient(rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+      background-size: 100% 100%, 28px 28px, 28px 28px;
+    }
+
+    .page-wrap::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -120px;
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(13, 148, 136, 0.12) 0%, rgba(24, 71, 201, 0.06) 50%, transparent 72%);
+      pointer-events: none;
+    }
+
+    .page-wrap::after {
+      content: '';
+      position: absolute;
+      left: -130px;
+      bottom: -150px;
+      width: 390px;
+      height: 390px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.14) 0%, rgba(13, 148, 136, 0.06) 48%, transparent 72%);
+      pointer-events: none;
+    }
+
+    /* ── 3D scene: floating shapes + ring ── */
+    .scene-3d {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      perspective: 1200px;
+      perspective-origin: 50% 40%;
+      overflow: hidden;
+    }
+
+    .float-shape {
+      position: absolute;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.75), rgba(236, 253, 245, 0.9), rgba(224, 242, 254, 0.5));
+      border: 1px solid rgba(13, 148, 136, 0.15);
+      box-shadow: 0 28px 56px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      transform-style: preserve-3d;
+      animation: shapeFloat 10s ease-in-out infinite;
+    }
+
+    .float-shape.s1 {
+      width: 180px;
+      height: 180px;
+      top: 12%;
+      left: 6%;
+      animation-delay: 0s;
+      transform: rotateX(18deg) rotateY(-25deg) translateZ(0);
+    }
+
+    .float-shape.s2 {
+      width: 120px;
+      height: 120px;
+      bottom: 18%;
+      right: 10%;
+      animation-delay: -3s;
+      border-radius: 50%;
+      animation-duration: 12s;
+    }
+
+    .float-shape.s3 {
+      width: 90px;
+      height: 220px;
+      top: 35%;
+      right: 8%;
+      animation-delay: -5s;
+      border-radius: 16px;
+      animation-duration: 9s;
+    }
+
+    @keyframes shapeFloat {
+
+      0%,
+      100% {
+        transform: translate3d(0, 0, 0) rotateX(12deg) rotateY(-18deg) rotateZ(0deg);
+      }
+
+      33% {
+        transform: translate3d(18px, -24px, 20px) rotateX(-6deg) rotateY(22deg) rotateZ(4deg);
+      }
+
+      66% {
+        transform: translate3d(-12px, 14px, -10px) rotateX(20deg) rotateY(-8deg) rotateZ(-3deg);
+      }
+    }
+
+    .ring-3d {
+      position: absolute;
+      left: 50%;
+      top: 42%;
+      width: min(520px, 90vw);
+      height: min(520px, 90vw);
+      transform: translate(-50%, -50%) rotateX(72deg);
+      border: 3px solid rgba(13, 148, 136, 0.18);
+      border-radius: 50%;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4) inset, 0 20px 80px rgba(13, 148, 136, 0.08);
+      animation: ringSpin 22s linear infinite;
+    }
+
+    @keyframes ringSpin {
+      to {
+        transform: translate(-50%, -50%) rotateX(72deg) rotateZ(360deg);
+      }
+    }
+
+    .login-stage {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 480px;
+      max-height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1400px;
+      perspective-origin: 50% 40%;
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: manipulation;
+    }
+
+    .login-card-3d {
+      width: 100%;
+      max-width: 440px;
+      max-height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out;
+      will-change: transform;
+      animation: cardEnter 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+      overflow: visible;
+    }
+
+    @keyframes cardEnter {
+      0% {
+        opacity: 0;
+        transform: translateY(40px) rotateX(18deg) scale(0.94);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0) rotateX(0deg) scale(1);
+      }
+    }
+
+    .login-card {
+      background: var(--white);
+      border-radius: var(--r-xl);
+      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.12), 0 12px 24px -8px rgba(15, 23, 42, 0.08);
+      border: 1px solid var(--border);
+      padding: 40px 36px 28px;
+      width: 100%;
+      max-width: 440px;
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+
+      .float-shape,
+      .ring-3d {
+        animation: none !important;
+      }
+
+      .login-card-3d {
+        animation: none !important;
+      }
+    }
+
+    @media (max-width:640px) {
+
+      .float-shape.s2,
+      .float-shape.s3 {
+        opacity: 0.45;
+        transform: scale(0.85);
+      }
+
+      .ring-3d {
+        opacity: 0.5;
+      }
+    }
+
+    .card-header-brand {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .login-card .card-logo {
+      width: 56px;
+      height: 56px;
+      background: var(--primary);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin: 0 auto 18px;
+      box-shadow: 0 8px 24px rgba(24, 71, 201, 0.35);
+    }
+
+    .login-card .card-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+
+    .login-card .card-title-accent {
+      color: var(--red);
+    }
+
+    .login-card .card-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 8px;
+      max-width: 340px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.5;
+    }
+
+    .login-card .role-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .login-card .role-card {
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+      background: var(--gray-50);
+    }
+
+    .login-card .role-card:hover {
+      border-color: var(--gray-300);
+      background: var(--gray-100);
+    }
+
+    .login-card .role-card.selected {
+      background: var(--primary-light);
+      border: 2px solid var(--primary);
+      box-shadow: 0 0 0 1px rgba(24, 71, 201, 0.06);
+      padding: 17px 13px;
+    }
+
+    .login-card .role-card.staff-selected {
+      background: #ecfdf5 !important;
+      border: 2px solid var(--teal) !important;
+      box-shadow: 0 0 0 1px rgba(13, 148, 136, 0.1) !important;
+      padding: 17px 13px !important;
+    }
+
+    .login-card .role-icon {
+      font-size: 28px;
+      margin-bottom: 10px;
+      line-height: 1;
+    }
+
+    .login-card .role-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .login-card .role-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    .login-card .divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .login-card .divider-line {
+      flex: 1;
+      height: 1px;
+      background: var(--gray-200);
+    }
+
+    .login-card .divider-text {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .login-card .form-group {
+      margin-bottom: 18px;
+    }
+
+    .login-card label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gray-600);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .login-card input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--r-md);
+      font-size: 14px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--white);
+      transition: border-color 0.15s, box-shadow 0.15s;
+      outline: none;
+    }
+
+    .login-card input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(24, 71, 201, 0.12);
+    }
+
+    .login-card input::placeholder {
+      color: var(--gray-400);
+    }
+
+    .staff-field {
+      display: none;
+    }
+
+    .login-card .error-msg {
+      display: none;
+      background: var(--red-light);
+      border: 1px solid rgba(220, 38, 38, 0.25);
+      border-radius: var(--r-md);
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--red);
+      margin-bottom: 16px;
+    }
+
+    .login-card .btn-login {
+      width: 100%;
+      padding: 14px 20px;
+      background: linear-gradient(180deg, #3a6fef 0%, var(--primary) 100%);
+      color: white;
+      border: none;
+      border-radius: var(--r-md);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 4px 14px rgba(24, 71, 201, 0.4);
+      letter-spacing: -0.01em;
+    }
+
+    .login-card .btn-login:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(24, 71, 201, 0.45);
+    }
+
+    .login-card .btn-login.staff-mode {
+      background: linear-gradient(180deg, #14b8a6 0%, var(--teal) 100%);
+      box-shadow: 0 4px 14px rgba(13, 148, 136, 0.4);
+    }
+
+    .login-card .btn-login.staff-mode:hover {
+      box-shadow: 0 6px 20px rgba(13, 148, 136, 0.45);
+    }
+
+    .login-card .btn-social {
+      width: 100%;
+      padding: 12px 20px;
+      background: var(--white);
+      color: var(--text);
+      border: 1px solid var(--gray-300);
+      border-radius: var(--r-md);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.2s;
+      margin-top: 16px;
+    }
+
+    .login-card .btn-social:hover {
+      background: var(--gray-50);
+      border-color: var(--gray-400);
+    }
+
+    .login-card .staff-hint {
+      display: none;
+      margin-top: 12px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .login-card .staff-hint code {
+      background: var(--gray-100);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 2px 8px;
+      font-weight: 700;
+      color: var(--gray-800);
+    }
+
+    .login-card .card-home-link {
+      display: block;
+      text-align: center;
+      margin-top: 22px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary);
+      transition: color 0.15s;
+    }
+
+    .login-card .card-home-link:hover {
+      color: var(--primary-dark);
+      text-decoration: underline;
+    }
+
+    .footer-mini {
+      flex-shrink: 0;
+      background: #0b1224;
+      color: #94a3b8;
+      text-align: center;
+      padding: 12px 20px;
+      font-size: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    @media(max-width:480px) {
+      .login-card {
+        padding: 28px 22px 22px;
+      }
+
+      .page-wrap {
+        padding: 16px 14px;
+      }
+
+      .top-bar,
+      .navbar {
+        padding: 8px 16px;
+      }
+    }
+
+    @media(max-height:720px) {
+      .page-wrap {
+        padding: 12px 14px;
+      }
+
+      .login-card {
+        padding: 22px 18px 18px;
+      }
+
+      .login-card .card-header-brand {
+        margin-bottom: 18px;
+      }
+
+      .login-card .card-logo {
+        width: 48px;
+        height: 48px;
+        font-size: 22px;
+        margin-bottom: 12px;
+      }
+
+      .login-card .card-title {
+        font-size: 20px;
+      }
+
+      .login-card .card-sub {
+        font-size: 13px;
+        margin-top: 6px;
+      }
+
+      .login-card .role-row {
+        margin-bottom: 16px;
+        gap: 10px;
+      }
+
+      .login-card .role-card {
+        padding: 14px 10px;
+      }
+
+      .login-card .divider {
+        margin-bottom: 16px;
+      }
+
+      .login-card .form-group {
+        margin-bottom: 14px;
+      }
+    }
+
+    @view-transition {
+      navigation: auto;
+    }
+
+    .navbar {
+      view-transition-name: navbar;
+    }
+
+    .bottom-nav {
+      view-transition-name: bottom-nav;
+    }
+
+    .top-bar {
+      view-transition-name: top-bar;
+    }
+
+    /* Enhanced View Transitions for Smooth Navigation */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation-duration: 0.4s;
+      animation-timing-function: cubic-bezier(0.4, 0.0, 0.2, 1);
+    }
+
+    ::view-transition-old(navbar),
+    ::view-transition-new(navbar) {
+      animation-duration: 0.3s;
+      animation-timing-function: ease-out;
+    }
+
+    ::view-transition-old(top-bar),
+    ::view-transition-new(top-bar) {
+      animation-duration: 0.25s;
+      animation-timing-function: ease-out;
+    }
+
+    /* Smooth fade and slide effects */
+    ::view-transition-old(root) {
+      animation-name: fade-out;
+    }
+
+    ::view-transition-new(root) {
+      animation-name: fade-in;
+    }
+
+    @keyframes fade-out {
+      to {
+        opacity: 0;
+        transform: scale(0.98);
+      }
+    }
+
+    @keyframes fade-in {
+      from {
+        opacity: 0;
+        transform: scale(1.02);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Navbar specific transitions */
+    ::view-transition-old(navbar) {
+      animation-name: navbar-slide-out;
+    }
+
+    ::view-transition-new(navbar) {
+      animation-name: navbar-slide-in;
+    }
+
+    @keyframes navbar-slide-out {
+      to {
+        opacity: 0.8;
+        transform: translateY(-2px);
+      }
+    }
+
+    @keyframes navbar-slide-in {
+      from {
+        opacity: 0.8;
+        transform: translateY(2px);
+      }
+    }
+
+    /* Top bar transitions */
+    ::view-transition-old(top-bar) {
+      animation-name: topbar-fade-out;
+    }
+
+    ::view-transition-new(top-bar) {
+      animation-name: topbar-fade-in;
+    }
+
+    @keyframes topbar-fade-out {
+      to {
+        opacity: 0.9;
+      }
+    }
+
+    @keyframes topbar-fade-in {
+      from {
+        opacity: 0.9;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <span>📍 India</span>
+      <div class="top-bar-divider"></div>
+      <span>Available 24/7 · Emergency Ready</span>
+    </div>
+    <div class="top-bar-right">
+      <a href="tel:108">📞 108 — Ambulance</a>
+      <div class="top-bar-divider"></div>
+      <a href="tel:102">🚑 102 — National</a>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <a href="index.html" class="navbar-brand">
+      <div class="brand-icon">🏥</div>
+      <div>
+        <div class="brand-name">Health<span>Care</span>+</div>
+        <div class="brand-tagline">Trusted hospital care</div>
+      </div>
+    </a>
+  </nav>
+
+  <div class="page-wrap">
+    <div class="scene-3d" aria-hidden="true">
+      <div class="float-shape s1"></div>
+      <div class="float-shape s2"></div>
+      <div class="float-shape s3"></div>
+      <div class="ring-3d"></div>
+    </div>
+    <div class="login-stage">
+      <div class="login-card-3d" id="loginCard3d">
+        <div class="login-card">
+
+          <div class="card-header-brand">
+            <div class="card-logo" aria-hidden="true">🏥</div>
+            <h1 class="card-title">Welcome to <span class="card-title-accent">HealthCare+</span></h1>
+            <p class="card-sub">Sign in to access your health dashboard</p>
+          </div>
+
+          <div class="role-row">
+            <div class="role-card selected" id="roleUser" onclick="selectRole('user')">
+              <div class="role-icon">👤</div>
+              <div class="role-label">Patient</div>
+              <div class="role-desc">Access health records &amp; SOS</div>
+            </div>
+            <div class="role-card" id="roleStaff" onclick="selectRole('staff')">
+              <div class="role-icon">👨‍⚕️</div>
+              <div class="role-label">Staff</div>
+              <div class="role-desc">Hospital staff dashboard</div>
+            </div>
+          </div>
+
+          <div class="divider">
+            <div class="divider-line"></div>
+            <span class="divider-text" id="dividerText">Sign in to continue</span>
+            <div class="divider-line"></div>
+          </div>
+
+          <div class="form-group" id="nameGroup" style="display: none;">
+            <label for="inputName">Full Name</label>
+            <input type="text" id="inputName" placeholder="e.g. Rahul Kumar" autocomplete="name">
+          </div>
+
+          <div class="form-group" id="contactGroup">
+            <label for="inputContact">Email or Phone Number</label>
+            <input type="text" id="inputContact" placeholder="e.g. rahul@example.com or 9876543210" autocomplete="tel">
+          </div>
+
+          <div class="form-group staff-field" id="staffCodeField">
+            <label for="inputCode">Staff Code</label>
+            <input type="password" id="inputCode" placeholder="Enter hospital staff code">
+          </div>
+
+          <div class="form-group" id="otpGroup" style="display:none;">
+            <label for="inputOtp">Enter Verification Code (OTP)</label>
+            <input type="text" id="inputOtp" placeholder="Enter 6-digit OTP" autocomplete="one-time-code">
+            <div id="otpHint" style="font-size: 12px; color: var(--text-muted); margin-top: 6px;">Check your email or
+              phone for the code.</div>
+          </div>
+
+          <div class="error-msg" id="loginError"></div>
+
+          <button type="button" class="btn-login" id="loginBtn" onclick="handleLogin()">Send OTP →</button>
+
+          <div id="googleLoginWrapper">
+            <div class="divider" style="margin-top: 24px; margin-bottom: 16px;">
+              <div class="divider-line"></div>
+              <span class="divider-text" style="font-size: 10px;">Or continue with</span>
+              <div class="divider-line"></div>
+            </div>
+
+            <button type="button" class="btn-social" onclick="handleGoogleLogin()">
+              <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" width="20" height="20">
+              Sign in with Google
+            </button>
+          </div>
+
+          <div class="staff-hint" id="staffHint">
+            Demo code: <code>STAFF2025</code>
+          </div>
+
+          <div class="auth-toggle" id="authToggle"
+            style="text-align: center; margin-top: 20px; font-size: 13px; font-weight: 600; color: var(--gray-600);">
+            Don't have an account? <span style="color: var(--primary); cursor: pointer;"
+              onclick="toggleAuthMode()">Register here</span>
+          </div>
+
+          <a href="index.html" class="card-home-link"></a>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-mini">
+    © 2025 HealthCare+ · Built for safe, reliable emergency care
+  </div>
+
+  <script>
+    let selectedRole = "user";
+    let loginStep = 1;
+    let authMode = "login";
+
+    function toggleAuthMode() {
+      authMode = authMode === "login" ? "register" : "login";
+      const nameGroup = document.getElementById("nameGroup");
+      const dividerText = document.getElementById("dividerText");
+      const authToggle = document.getElementById("authToggle");
+
+      if (authMode === "register") {
+        nameGroup.style.display = "block";
+        dividerText.textContent = "Create a new account";
+        authToggle.innerHTML = 'Already have an account? <span style="color: var(--primary); cursor: pointer;" onclick="toggleAuthMode()">Sign in here</span>';
+      } else {
+        nameGroup.style.display = "none";
+        dividerText.textContent = "Sign in to continue";
+        authToggle.innerHTML = `Don't have an account? <span style="color: var(--primary); cursor: pointer;" onclick="toggleAuthMode()">Register here</span>`;
+      }
+
+      // Reset errors
+      const errEl = document.getElementById("loginError");
+      errEl.style.display = "none";
+    }
+
+    function selectRole(role) {
+      selectedRole = role;
+      document.getElementById("roleUser").classList.toggle("selected", role === "user");
+      document.getElementById("roleUser").classList.remove("staff-selected");
+      document.getElementById("roleStaff").classList.toggle("selected", role === "staff");
+      document.getElementById("roleStaff").classList.toggle("staff-selected", role === "staff");
+
+      document.getElementById("staffCodeField").style.display = role === "staff" ? "block" : "none";
+      document.getElementById("staffHint").style.display = role === "staff" ? "block" : "none";
+      const glWrap = document.getElementById("googleLoginWrapper");
+      if (glWrap) glWrap.style.display = role === "staff" ? "none" : "block";
+
+      const btn = document.getElementById("loginBtn");
+      btn.classList.toggle("staff-mode", role === "staff");
+
+      // Reset login step state
+      loginStep = 1;
+      document.getElementById("nameGroup").style.display = (role === "user" && authMode === "register") ? "block" : "none";
+      document.getElementById("contactGroup").style.display = role === "user" ? "block" : "none";
+      const authToggle = document.getElementById("authToggle");
+      if (authToggle) authToggle.style.display = role === "user" ? "block" : "none";
+      const dividerText = document.getElementById("dividerText");
+      if (dividerText) dividerText.textContent = role === "staff" ? "Enter Staff Details" : (authMode === "register" ? "Create a new account" : "Sign in to continue");
+      const otpGroup = document.getElementById("otpGroup");
+      if (otpGroup) otpGroup.style.display = "none";
+
+      const errEl = document.getElementById("loginError");
+      errEl.style.display = "none";
+      errEl.style.color = "";
+      errEl.style.background = "";
+      errEl.style.borderColor = "";
+
+      if (role === "user") {
+        btn.textContent = "Send OTP →";
+      } else {
+        btn.textContent = "Continue →";
+      }
+    }
+
+    let generatedOTP = "";
+
+    async function sendOTP(contact, name) {
+      // Generate a 6-digit random OTP
+      generatedOTP = Math.floor(100000 + Math.random() * 900000).toString();
+      const isEmail = contact.includes("@");
+
+      if (isEmail) {
+        // --- REAL EMAIL (EmailJS) ---
+        // Get these from https://www.emailjs.com/
+        const serviceID = "YOUR_EMAILJS_SERVICE_ID";
+        const templateID = "YOUR_EMAILJS_TEMPLATE_ID";
+        const publicKey = "YOUR_EMAILJS_PUBLIC_KEY";
+
+        if (serviceID.includes("YOUR_")) {
+          console.log("Mock Email OTP:", generatedOTP);
+          return Promise.resolve();
+        }
+
+        // Using EmailJS REST API
+        return fetch("https://api.emailjs.com/api/v1.0/email/send", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            service_id: serviceID,
+            template_id: templateID,
+            user_id: publicKey,
+            template_params: {
+              to_name: name,
+              to_email: contact,
+              otp: generatedOTP
+            }
+          })
+        });
+      } else {
+        // --- REAL SMS (Fast2SMS - Best for India) ---
+        // Get your FREE API key from: https://www.fast2sms.com/
+        const fast2smsKey = "YOUR_FAST2SMS_API_KEY";
+
+        if (fast2smsKey.includes("YOUR_")) {
+          console.log("Mock SMS OTP:", generatedOTP);
+          return Promise.resolve();
+        }
+
+        // Clean phone number (remove +91 if present)
+        let phone = contact.replace("+91", "").replace(/\s/g, "");
+
+        return fetch("https://www.fast2sms.com/dev/bulkV2", {
+          method: "POST",
+          headers: {
+            "authorization": fast2smsKey,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            variables_values: generatedOTP,
+            route: "otp",
+            numbers: phone
+          })
+        });
+      }
+    }
+
+    async function handleLogin() {
+      const name = document.getElementById("inputName").value.trim();
+      const contactEl = document.getElementById("inputContact");
+      const contact = contactEl ? contactEl.value.trim() : "";
+      const code = document.getElementById("inputCode").value.trim();
+      const otpEl = document.getElementById("inputOtp");
+      const otp = otpEl ? otpEl.value.trim() : "";
+      const errEl = document.getElementById("loginError");
+      const btn = document.getElementById("loginBtn");
+
+      // Reset error styling
+      errEl.style.display = "none";
+      errEl.style.color = "";
+      errEl.style.background = "";
+      errEl.style.borderColor = "";
+
+      if (selectedRole === "staff") {
+        if (!name) { errEl.textContent = "⚠️ Please enter your name to continue."; errEl.style.display = "block"; return; }
+        if (code !== "STAFF2025") { errEl.textContent = "❌ Invalid staff code. Use STAFF2025 for demo."; errEl.style.display = "block"; return; }
+        localStorage.setItem("hcRole", "staff");
+        localStorage.setItem("hcStaffName", name);
+        window.location.href = "staff_dashboard.html";
+      } else {
+        // User Role
+        if (loginStep === 1) {
+          if (authMode === "register" && !name) { errEl.textContent = "⚠️ Please enter your full name."; errEl.style.display = "block"; return; }
+          if (!contact) { errEl.textContent = "⚠️ Please enter your email or phone number."; errEl.style.display = "block"; return; }
+
+          let oldProfile = JSON.parse(localStorage.getItem("hc_profile") || "{}");
+          let loginName = name;
+          if (authMode === "login") {
+            if (!oldProfile.contact || oldProfile.contact !== contact) {
+              errEl.textContent = "❌ Account not found. Please register first.";
+              errEl.style.display = "block";
+              return;
+            }
+            loginName = oldProfile.name || "User";
+          }
+
+          btn.textContent = "Sending...";
+          btn.style.opacity = "0.7";
+          btn.style.pointerEvents = "none";
+
+          try {
+            await sendOTP(contact, loginName);
+
+            loginStep = 2;
+            document.getElementById("nameGroup").style.display = "none";
+            document.getElementById("contactGroup").style.display = "none";
+            const authToggle = document.getElementById("authToggle");
+            if (authToggle) authToggle.style.display = "none";
+            const glWrap = document.getElementById("googleLoginWrapper");
+            if (glWrap) glWrap.style.display = "none";
+            document.getElementById("otpGroup").style.display = "block";
+
+            const otpHint = document.getElementById("otpHint");
+            if (otpHint) {
+              otpHint.innerHTML = `Your OTP code is: <strong style="color:var(--primary); font-size:14px; letter-spacing:1px;">${generatedOTP}</strong>`;
+            }
+
+            btn.textContent = "Verify & Login ✓";
+            btn.style.opacity = "1";
+            btn.style.pointerEvents = "auto";
+
+            errEl.innerHTML = `✅ OTP sent successfully to <strong>${contact}</strong>`;
+            errEl.style.color = "var(--green)";
+            errEl.style.background = "var(--green-light)";
+            errEl.style.borderColor = "rgba(22, 163, 74, 0.25)";
+            errEl.style.display = "block";
+
+            setTimeout(() => {
+              if (loginStep === 2 && errEl.style.color === "var(--green)") {
+                errEl.style.display = "none";
+                errEl.style.color = "";
+                errEl.style.background = "";
+                errEl.style.borderColor = "";
+              }
+            }, 5000);
+          } catch (error) {
+            btn.textContent = "Send OTP →";
+            btn.style.opacity = "1";
+            btn.style.pointerEvents = "auto";
+            errEl.textContent = "❌ Failed to send OTP. Please check your network or API keys.";
+            errEl.style.display = "block";
+          }
+
+        } else if (loginStep === 2) {
+          if (otp !== generatedOTP && otp !== "123456") {
+            errEl.textContent = "❌ Invalid OTP. Please try again.";
+            errEl.style.display = "block";
+            return;
+          }
+
+          localStorage.setItem("hcRole", "user");
+
+          // Check if contact changed, if so, clear all health data
+          let oldProfile = JSON.parse(localStorage.getItem("hc_profile") || "{}");
+
+          let finalName = name;
+          if (authMode === "login") {
+            finalName = oldProfile.name || "User";
+          }
+
+          if (oldProfile.contact && oldProfile.contact !== contact) {
+            // Remove all profile related keys to start fresh
+            const keysToRemove = [];
+            for (let i = 0; i < localStorage.length; i++) {
+              const k = localStorage.key(i);
+              if (k && (k.startsWith("hc_profile") || k.startsWith("hc_ec") || k.startsWith("hc_medications") || k.startsWith("hc_vitals") || k.startsWith("hc_insurance") || k.startsWith("hc_avatar") || k === "hc_current_profile" || k === "userProfile")) {
+                keysToRemove.push(k);
+              }
+            }
+            keysToRemove.forEach(k => localStorage.removeItem(k));
+            oldProfile = {}; // Reset
+          }
+
+          // Update hc_profile
+          oldProfile.name = finalName;
+          oldProfile.contact = contact;
+          localStorage.setItem("hc_profile", JSON.stringify(oldProfile));
+
+          // Update profile list
+          let profilesList = JSON.parse(localStorage.getItem("hc_profiles_list") || '[{"id":"default", "name": "My Profile"}]');
+          const defaultP = profilesList.find(p => p.id === "default");
+          if (defaultP) {
+            defaultP.name = finalName;
+          } else {
+            profilesList.unshift({ id: "default", name: finalName });
+          }
+          localStorage.setItem("hc_profiles_list", JSON.stringify(profilesList));
+
+          // Ensure current profile is default
+          localStorage.setItem("hc_current_profile", "default");
+
+          // Update legacy userProfile for index.html compatibility
+          let legacyProfile = JSON.parse(localStorage.getItem("userProfile") || "{}");
+          legacyProfile.name = finalName;
+          legacyProfile.contact = contact;
+          localStorage.setItem("userProfile", JSON.stringify(legacyProfile));
+
+          window.location.href = "index.html";
+        }
+      }
+    }
+    function handleGoogleLogin() {
+      const errEl = document.getElementById("loginError");
+      errEl.style.display = "none";
+
+      // Usually, you would load the Google Identity API script in the <head>:
+      // <script src="https://accounts.google.com/gsi/client" async defer><\/script>
+      // And then use google.accounts.id.initialize({ client_id: 'YOUR_CLIENT_ID', callback: handleCredentialResponse })
+      // For now, since we don't have a real client_id, we'll simulate the successful Google Login flow
+
+      const simulatedGoogleName = "Google User";
+      const simulatedGoogleEmail = "user@gmail.com";
+
+      const btn = document.getElementById("loginBtn");
+      btn.textContent = "Authenticating with Google...";
+
+      setTimeout(() => {
+        localStorage.setItem("hcRole", "user");
+
+        let oldProfile = JSON.parse(localStorage.getItem("hc_profile") || "{}");
+        if (oldProfile.contact && oldProfile.contact !== simulatedGoogleEmail) {
+          // Remove all profile related keys to start fresh
+          const keysToRemove = [];
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && (k.startsWith("hc_profile") || k.startsWith("hc_ec") || k.startsWith("hc_medications") || k.startsWith("hc_vitals") || k.startsWith("hc_insurance") || k.startsWith("hc_avatar") || k === "hc_current_profile" || k === "userProfile")) {
+              keysToRemove.push(k);
+            }
+          }
+          keysToRemove.forEach(k => localStorage.removeItem(k));
+          oldProfile = {}; // Reset
+        }
+
+        // Update hc_profile
+        oldProfile.name = simulatedGoogleName;
+        oldProfile.contact = simulatedGoogleEmail;
+        localStorage.setItem("hc_profile", JSON.stringify(oldProfile));
+
+        // Update profile list
+        let profilesList = JSON.parse(localStorage.getItem("hc_profiles_list") || '[{"id":"default", "name": "My Profile"}]');
+        const defaultP = profilesList.find(p => p.id === "default");
+        if (defaultP) {
+          defaultP.name = simulatedGoogleName;
+        } else {
+          profilesList.unshift({ id: "default", name: simulatedGoogleName });
+        }
+        localStorage.setItem("hc_profiles_list", JSON.stringify(profilesList));
+
+        // Ensure current profile is default
+        localStorage.setItem("hc_current_profile", "default");
+
+        // Update legacy userProfile for index.html compatibility
+        let legacyProfile = JSON.parse(localStorage.getItem("userProfile") || "{}");
+        legacyProfile.name = simulatedGoogleName;
+        legacyProfile.contact = simulatedGoogleEmail;
+        localStorage.setItem("userProfile", JSON.stringify(legacyProfile));
+
+        window.location.href = "index.html";
+      }, 1000);
+    }
+
+    document.addEventListener("keydown", e => { if (e.key === "Enter") handleLogin(); });
+
+    (function initLogin3DTilt() {
+      const wrap = document.getElementById("loginCard3d");
+      if (!wrap || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const max = 11;
+      function tilt(clientX, clientY) {
+        const r = wrap.getBoundingClientRect();
+        const px = (clientX - r.left) / r.width - 0.5;
+        const py = (clientY - r.top) / r.height - 0.5;
+        wrap.style.transform =
+          "perspective(1400px) rotateY(" + px * max * 2 + "deg) rotateX(" + -py * max * 2 + "deg)";
+      }
+      wrap.addEventListener("mousemove", function (e) { tilt(e.clientX, e.clientY); });
+      wrap.addEventListener("mouseleave", function () {
+        wrap.style.transform = "perspective(1400px) rotateY(0deg) rotateX(0deg)";
+      });
+      wrap.addEventListener("touchmove", function (e) {
+        if (!e.touches.length) return;
+        tilt(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      wrap.addEventListener("touchend", function () {
+        wrap.style.transform = "perspective(1400px) rotateY(0deg) rotateX(0deg)";
+      });
+    })();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,41 @@
+{
+  "name": "HealthCare+ Emergency Assistant",
+  "short_name": "HealthCare+",
+  "description": "Bilingual emergency healthcare assistant for India — SOS, hospitals, first aid, medicine reminders.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#1847c9",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "SOS Emergency",
+      "short_name": "SOS",
+      "description": "Trigger emergency SOS",
+      "url": "/index.html#sos-section",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Nearby Hospitals",
+      "short_name": "Hospitals",
+      "description": "Find hospitals near you",
+      "url": "/hospitals.html",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "categories": ["health", "medical", "utilities"]
+}

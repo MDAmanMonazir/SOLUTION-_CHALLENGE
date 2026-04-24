@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Staff Dashboard | HealthCare+</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg: #f8fafc;
+  --bg-2: #ffffff;
+  --bg-3: #f1f5f9;
+  --bg-4: #e2e8f0;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --text-dim: #94a3b8;
+  --primary: #1847c9;
+  --primary-dim: #e8eefb;
+  --red: #dc2626;
+  --red-dim: #fef2f2;
+  --green: #16a34a;
+  --green-dim: #f0fdf4;
+  --amber: #d97706;
+  --amber-dim: #fffbeb;
+  --teal: #0d9488;
+  --teal-dim: #f0fdfa;
+  --purple: #7c3aed;
+  --purple-dim: #f3e8ff;
+  --shadow-sm: 0 1px 2px rgba(15,23,42,0.06), 0 1px 1px rgba(15,23,42,0.03);
+  --shadow-md: 0 8px 24px rgba(15,23,42,0.08);
+  --shadow-lg: 0 16px 36px rgba(15,23,42,0.12);
+  --sidebar-w: 220px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { height: 100%; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  overflow: hidden;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--bg-2);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: fixed;
+  left: 0; top: 0;
+  z-index: 100;
+  flex-shrink: 0;
+}
+
+.sidebar-logo {
+  padding: 20px 18px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo-icon {
+  width: 34px; height: 34px;
+  background: var(--primary);
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+.logo-name { font-size: 16px; font-weight: 800; color: var(--primary); letter-spacing: -0.04em; line-height: 1; }
+.logo-name span { color: var(--red); }
+.logo-role { font-size: 9px; color: var(--text-muted); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 2px; }
+
+.sidebar-section { padding: 16px 12px 6px; }
+.sidebar-section-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-dim); padding: 0 6px; margin-bottom: 6px; }
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  text-decoration: none;
+}
+.nav-item:hover { background: var(--bg-3); color: var(--text); transform: translateX(2px); }
+.nav-item.active { background: var(--primary-dim); color: var(--primary); box-shadow: inset 0 0 0 1px rgba(24,71,201,0.14); }
+.nav-icon { font-size: 15px; flex-shrink: 0; }
+.nav-badge { margin-left: auto; background: var(--red); color: white; font-size: 10px; font-weight: 800; padding: 1px 7px; border-radius: 20px; animation: pulse-badge 2s infinite; }
+@keyframes pulse-badge { 0%,100%{opacity:1} 50%{opacity:0.6} }
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding: 14px 12px;
+  border-top: 1px solid var(--border);
+}
+.staff-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--bg-3);
+  border: 1px solid var(--border);
+}
+.staff-avatar {
+  width: 32px; height: 32px;
+  background: var(--teal-dim);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+  flex-shrink: 0;
+  border: 1px solid var(--teal);
+}
+.staff-name { font-size: 12px; font-weight: 700; color: var(--text); }
+.staff-role-tag { font-size: 10px; color: var(--text-muted); }
+.btn-logout { font-size: 11px !important; padding: 5px 10px !important; background: var(--bg-2) !important; color: var(--text-muted) !important; border-radius: 7px !important; border: 1px solid var(--border) !important; cursor: pointer; transition: all 0.15s; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; margin-top: 8px; width: 100%; }
+.btn-logout:hover { background: var(--bg-3) !important; color: var(--text) !important; }
+
+/* ── MAIN AREA ── */
+.main {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Top bar */
+.topbar {
+  height: 56px;
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  gap: 16px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  box-shadow: var(--shadow-sm);
+}
+.topbar-title { font-size: 17px; font-weight: 800; color: var(--text); letter-spacing: -0.02em; flex: 1; }
+.topbar-meta { font-size: 12px; color: var(--text-muted); font-family: 'DM Mono', monospace; }
+.live-pill { display: flex; align-items: center; gap: 6px; background: var(--green-dim); border: 1px solid rgba(22,163,74,0.2); border-radius: 20px; padding: 5px 12px; font-size: 11px; font-weight: 700; color: var(--green); box-shadow: 0 1px 4px rgba(22,163,74,0.12); }
+.live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: blink 1.5s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+/* Scrollable content */
+.content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 26px 44px;
+}
+.content::-webkit-scrollbar { width: 8px; }
+.content::-webkit-scrollbar-track { background: transparent; }
+.content::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 20px; }
+
+/* ── PANELS (views) ── */
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* ── KPI ROW ── */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.kpi-card {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 18px;
+  position: relative;
+  overflow: hidden;
+  animation: fadeUp 0.4s ease both;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.kpi-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 3px;
+  border-radius: 14px 14px 0 0;
+}
+.kpi-card.red::before { background: var(--red); }
+.kpi-card.green::before { background: var(--green); }
+.kpi-card.amber::before { background: var(--amber); }
+.kpi-card.blue::before { background: var(--primary); }
+.kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 8px; }
+.kpi-value { font-size: 30px; font-weight: 800; color: var(--text); letter-spacing: -0.04em; line-height: 1; }
+.kpi-sub { font-size: 11px; color: var(--text-muted); margin-top: 5px; }
+.kpi-icon { position: absolute; right: 16px; top: 16px; font-size: 22px; opacity: 0.25; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── SECTION HEADER ── */
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  gap: 12px;
+}
+.section-head h2 { font-size: 15px; font-weight: 800; color: var(--text); letter-spacing: -0.02em; }
+.section-head p { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.section-actions { display: flex; gap: 8px; align-items: center; }
+
+/* ── CARDS ── */
+.card {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+
+/* ── SOS ALERT ITEMS ── */
+.sos-item {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  animation: fadeUp 0.3s ease both;
+  position: relative;
+  overflow: hidden;
+}
+.sos-item::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  border-radius: 12px 0 0 12px;
+}
+.sos-item.critical::before { background: var(--red); }
+.sos-item.active-sos::before { background: var(--amber); }
+.sos-item.resolved::before { background: var(--green); }
+.sos-item.critical { border-color: rgba(240,72,72,0.25); background: rgba(240,72,72,0.05); }
+.sos-item:hover { border-color: var(--border-strong); background: #ffffff; transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+
+.sos-avatar {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+  font-weight: 800;
+  font-size: 15px;
+  background: var(--red-dim);
+  color: var(--red);
+  border: 1px solid rgba(240,72,72,0.25);
+}
+.sos-avatar.resolved-av { background: var(--green-dim); color: var(--green); border-color: rgba(34,197,94,0.2); }
+
+.sos-info { flex: 1; min-width: 0; }
+.sos-name { font-size: 14px; font-weight: 700; color: var(--text); }
+.sos-meta { font-size: 12px; color: var(--text-muted); margin-top: 3px; display: flex; flex-wrap: wrap; gap: 10px; }
+.sos-meta-chip { display: flex; align-items: center; gap: 4px; }
+.sos-location { font-size: 11px; color: var(--primary); font-weight: 600; margin-top: 5px; font-family: 'DM Mono', monospace; }
+.sos-time-badge { font-size: 11px; font-weight: 700; font-family: 'DM Mono', monospace; }
+.sos-time-badge.new { color: var(--red); }
+.sos-time-badge.recent { color: var(--amber); }
+.sos-time-badge.old { color: var(--text-muted); }
+
+.sos-actions { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
+.btn-sm-action {
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+.btn-dispatch { background: var(--red-dim); color: var(--red); border: 1px solid rgba(240,72,72,0.25); }
+.btn-dispatch:hover { background: rgba(240,72,72,0.25); transform: translateY(-1px); }
+.btn-resolve { background: var(--green-dim); color: var(--green); border: 1px solid rgba(34,197,94,0.2); }
+.btn-resolve:hover { background: rgba(34,197,94,0.22); transform: translateY(-1px); }
+.btn-view { background: var(--primary-dim); color: var(--primary); border: 1px solid rgba(59,126,248,0.2); }
+.btn-view:hover { background: rgba(59,126,248,0.25); transform: translateY(-1px); }
+
+/* ── BED MANAGEMENT ── */
+.bed-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.bed-card {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: var(--shadow-sm);
+}
+.bed-card:hover { border-color: var(--border-strong); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.bed-number { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 8px; }
+.bed-bar { height: 6px; background: #e2e8f0; border-radius: 20px; overflow: hidden; margin-bottom: 8px; }
+.bed-fill { height: 100%; border-radius: 20px; transition: width 0.6s ease; }
+.bed-fill.high { background: var(--green); }
+.bed-fill.med { background: var(--amber); }
+.bed-fill.low { background: var(--red); }
+.bed-count { font-size: 20px; font-weight: 800; color: var(--text); letter-spacing: -0.03em; }
+.bed-total { font-size: 11px; color: var(--text-muted); }
+.bed-stepper { display: flex; gap: 4px; justify-content: center; margin-top: 10px; }
+.bed-btn { width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--border); background: #ffffff; color: var(--text); font-size: 16px; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; justify-content: center; font-family: 'Plus Jakarta Sans', sans-serif; }
+.bed-btn:hover { background: var(--primary-dim); border-color: rgba(24,71,201,0.24); }
+
+/* ── PATIENT TABLE ── */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+thead th {
+  text-align: left;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+}
+tbody tr { transition: background 0.15s; }
+tbody tr:hover { background: #f8fafc; }
+tbody td { padding: 11px 12px; border-bottom: 1px solid var(--border); color: var(--text); vertical-align: middle; }
+tbody tr:last-child td { border-bottom: none; }
+.td-mono { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text-muted); }
+
+/* ── STATUS BADGE ── */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.status-badge.sos { background: var(--red-dim); color: var(--red); border: 1px solid rgba(240,72,72,0.2); }
+.status-badge.admitted { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(245,158,11,0.2); }
+.status-badge.discharged { background: var(--green-dim); color: var(--green); border: 1px solid rgba(34,197,94,0.2); }
+.status-badge.monitoring { background: var(--primary-dim); color: var(--primary); border: 1px solid rgba(59,126,248,0.2); }
+.status-badge.donor { background: var(--purple-dim); color: var(--purple); border: 1px solid rgba(168,85,247,0.2); }
+
+/* ── BLOOD DONORS TABLE ── */
+.donor-row-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.donor-row-item:last-child { border-bottom: none; }
+.donor-type-badge {
+  font-size: 14px;
+  font-weight: 800;
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--red-dim);
+  color: var(--red);
+  border: 1px solid rgba(240,72,72,0.2);
+  flex-shrink: 0;
+  font-family: 'DM Mono', monospace;
+}
+.donor-info { flex: 1; }
+.donor-name { font-size: 13px; font-weight: 700; color: var(--text); }
+.donor-contact { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.donor-dist { font-size: 11px; font-weight: 700; color: var(--primary); }
+
+/* ── ACTIVITY LOG ── */
+.log-item {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  animation: fadeUp 0.3s ease both;
+}
+.log-item:last-child { border-bottom: none; }
+.log-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+.log-dot.sos { background: var(--red); }
+.log-dot.profile { background: var(--primary); }
+.log-dot.reminder { background: var(--green); }
+.log-dot.hospital { background: var(--amber); }
+.log-dot.donor { background: var(--purple); }
+.log-text { flex: 1; font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+.log-text strong { color: var(--text); font-weight: 700; }
+.log-time { font-size: 10px; color: var(--text-dim); font-family: 'DM Mono', monospace; flex-shrink: 0; margin-top: 3px; }
+
+/* ── SEARCH / FILTER ── */
+.filter-row { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+.search-input {
+  flex: 1;
+  min-width: 180px;
+  padding: 9px 14px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 13px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.search-input::placeholder { color: var(--text-dim); }
+.search-input:focus { border-color: rgba(24,71,201,0.35); box-shadow: 0 0 0 3px rgba(24,71,201,0.09); }
+.filter-btn {
+  padding: 9px 14px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  white-space: nowrap;
+}
+.filter-btn:hover, .filter-btn.active { background: var(--primary-dim); color: var(--primary); border-color: rgba(24,71,201,0.3); box-shadow: 0 2px 8px rgba(24,71,201,0.12); }
+
+/* ── TWO COL LAYOUT ── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+/* ── EMPTY STATE ── */
+.empty { text-align: center; padding: 36px; color: var(--text-muted); font-size: 13px; }
+.empty-icon { font-size: 36px; margin-bottom: 10px; opacity: 0.55; }
+
+/* Scrollbar for body */
+body { overflow: hidden; }
+.content { scroll-behavior: smooth; }
+
+/* ── RESPONSIVE DESIGN FOR ALL DEVICES ── */
+@media (max-width: 1024px) {
+  .kpi-row { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 900px) {
+  .sidebar { transform: translateX(-100%); transition: transform 0.3s; }
+  .sidebar.open { transform: translateX(0); box-shadow: 4px 0 24px rgba(0,0,0,0.1); z-index: 100; }
+  .main { margin-left: 0; }
+  .two-col { grid-template-columns: 1fr; }
+  .mobile-menu-btn { display: flex !important; }
+}
+
+@media (max-width: 700px) {
+  .section-head { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .bed-grid { grid-template-columns: 1fr 1fr; }
+  .topbar { padding: 0 16px; gap: 12px; }
+  .topbar-meta { display: none; }
+  .sos-item { flex-direction: column; }
+  .sos-actions { width: 100%; flex-direction: row; }
+  .btn-sm-action { flex: 1; text-align: center; }
+}
+
+@media (max-width: 500px) {
+  .kpi-row { grid-template-columns: 1fr; }
+  .bed-grid { grid-template-columns: 1fr; }
+  .filter-row { flex-direction: column; }
+  .table-wrap th, .table-wrap td { white-space: nowrap; }
+}
+.mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px; height: 36px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.mobile-menu-btn:hover { background: var(--primary-dim); border-color: rgba(24,71,201,0.26); }
+</style>
+</head>
+<body>
+
+<!-- ═══ SIDEBAR ═══ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">🏥</div>
+    <div>
+      <div class="logo-name">Health<span>Care</span>+</div>
+      <div class="logo-role">Staff Portal</div>
+    </div>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Overview</div>
+    <button class="nav-item active" onclick="showPanel('dashboard', this)">
+      <span class="nav-icon">📊</span> Dashboard
+    </button>
+    <button class="nav-item" onclick="showPanel('sos', this)">
+      <span class="nav-icon">🚨</span> SOS Alerts
+      <span class="nav-badge" id="sosBadge">0</span>
+    </button>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Hospital</div>
+    <button class="nav-item" onclick="showPanel('beds', this)">
+      <span class="nav-icon">🛏️</span> Bed Management
+    </button>
+    <button class="nav-item" onclick="showPanel('patients', this)">
+      <span class="nav-icon">👥</span> Patient Registry
+    </button>
+    <button class="nav-item" onclick="showPanel('donors', this)">
+      <span class="nav-icon">🩸</span> Blood Donors
+    </button>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-section-label">Monitoring</div>
+    <button class="nav-item" onclick="showPanel('activity', this)">
+      <span class="nav-icon">📋</span> Activity Log
+    </button>
+  </div>
+
+  <div class="sidebar-bottom">
+    <div class="staff-profile">
+      <div class="staff-avatar">👨‍⚕️</div>
+      <div>
+        <div class="staff-name" id="staffNameDisplay">Staff</div>
+        <div class="staff-role-tag">Hospital Admin</div>
+      </div>
+    </div>
+    <button class="btn-logout" onclick="logout()">← Sign Out</button>
+  </div>
+</aside>
+
+<!-- ═══ MAIN ═══ -->
+<main class="main">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <button class="mobile-menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+    <div class="topbar-title" id="topbarTitle">Dashboard</div>
+    <div class="live-pill"><div class="live-dot"></div> Live Feed</div>
+    <div class="topbar-meta" id="clockEl">--:--:--</div>
+  </div>
+
+  <div class="content">
+
+    <!-- ═══════════════════════════════
+         📊  DASHBOARD PANEL
+    ═══════════════════════════════ -->
+    <div class="panel active" id="panel-dashboard">
+
+      <div class="kpi-row">
+        <div class="kpi-card red">
+          <div class="kpi-label">Active SOS</div>
+          <div class="kpi-value" id="kpiSOS">0</div>
+          <div class="kpi-sub">Requires immediate attention</div>
+          <div class="kpi-icon">🚨</div>
+        </div>
+        <div class="kpi-card green">
+          <div class="kpi-label">Available Beds</div>
+          <div class="kpi-value" id="kpiBeds">—</div>
+          <div class="kpi-sub">Across all wards</div>
+          <div class="kpi-icon">🛏️</div>
+        </div>
+        <div class="kpi-card amber">
+          <div class="kpi-label">Patients Today</div>
+          <div class="kpi-value" id="kpiPatients">0</div>
+          <div class="kpi-sub">Active in registry</div>
+          <div class="kpi-icon">👥</div>
+        </div>
+        <div class="kpi-card blue">
+          <div class="kpi-label">Blood Donors</div>
+          <div class="kpi-value" id="kpiDonors">0</div>
+          <div class="kpi-sub">Available nearby</div>
+          <div class="kpi-icon">🩸</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <!-- Live SOS Feed -->
+        <div>
+          <div class="section-head">
+            <div><h2>🚨 Live SOS Feed</h2><p>Most recent emergency alerts</p></div>
+          </div>
+          <div id="dashSosList"></div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div>
+          <div class="section-head">
+            <div><h2>📋 Recent Activity</h2><p>User actions across the platform</p></div>
+          </div>
+          <div class="card">
+            <div id="dashActivity"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bed Overview -->
+      <div class="section-head" style="margin-top:4px;">
+        <div><h2>🛏️ Ward Bed Overview</h2><p>Current availability across wards</p></div>
+        <a href="javascript:void(0)" onclick="showPanel('beds', document.querySelector('[onclick*=beds]'))" style="font-size:12px;color:var(--primary);font-weight:700;">Manage →</a>
+      </div>
+      <div class="bed-grid" id="dashBedGrid"></div>
+    </div>
+
+    <!-- ═══════════════════════════════
+         🚨  SOS ALERTS PANEL
+    ═══════════════════════════════ -->
+    <div class="panel" id="panel-sos">
+      <div class="filter-row">
+        <input class="search-input" id="sosSearch" placeholder="Search by name, blood group, location..." oninput="renderSOS()">
+        <button class="filter-btn active" id="filterAll" onclick="setSOSFilter('all', this)">All</button>
+        <button class="filter-btn" id="filterCritical" onclick="setSOSFilter('critical', this)">🔴 Critical</button>
+        <button class="filter-btn" id="filterResolved" onclick="setSOSFilter('resolved', this)">✅ Resolved</button>
+      </div>
+      <div id="sosList"></div>
+    </div>
+
+    <!-- ═══════════════════════════════
+         🛏️  BED MANAGEMENT PANEL
+    ═══════════════════════════════ -->
+    <div class="panel" id="panel-beds">
+      <div class="section-head">
+        <div><h2>Ward Bed Management</h2><p>Click +/− to update bed availability in real-time</p></div>
+      </div>
+      <div class="bed-grid" id="bedManageGrid"></div>
+    </div>
+
+    <!-- ═══════════════════════════════
+         👥  PATIENT REGISTRY PANEL
+    ═══════════════════════════════ -->
+    <div class="panel" id="panel-patients">
+      <div class="filter-row">
+        <input class="search-input" id="patSearch" placeholder="Search by name, blood group, status..." oninput="renderPatients()">
+        <button class="filter-btn active" onclick="setPatFilter('all', this)">All</button>
+        <button class="filter-btn" onclick="setPatFilter('sos', this)">🚨 SOS</button>
+        <button class="filter-btn" onclick="setPatFilter('admitted', this)">🏥 Admitted</button>
+        <button class="filter-btn" onclick="setPatFilter('monitoring', this)">🔵 Monitoring</button>
+      </div>
+      <div class="card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Patient Name</th>
+                <th>Blood Group</th>
+                <th>Allergies</th>
+                <th>Emergency Contact</th>
+                <th>Status</th>
+                <th>Last Seen</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="patientTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════
+         🩸  BLOOD DONORS PANEL
+    ═══════════════════════════════ -->
+    <div class="panel" id="panel-donors">
+      <div class="section-head">
+        <div><h2>Available Blood Donors</h2><p>Users who have enabled blood donor status</p></div>
+      </div>
+      <div class="card">
+        <div id="donorList"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════
+         📋  ACTIVITY LOG PANEL
+    ═══════════════════════════════ -->
+    <div class="panel" id="panel-activity">
+      <div class="section-head">
+        <div><h2>Full Activity Log</h2><p>All user actions tracked in real-time</p></div>
+        <button class="filter-btn" onclick="clearLog()">Clear Log</button>
+      </div>
+      <div class="card">
+        <div id="activityFull"></div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</main>
+
+<script>
+// ============================================================
+// AUTH GUARD
+// ============================================================
+const staffName = localStorage.getItem("hcStaffName") || "Staff";
+const role = localStorage.getItem("hcRole");
+document.getElementById("staffNameDisplay").textContent = staffName;
+
+// if (role !== "staff") { window.location.href = "login.html"; } // uncomment for production
+
+function logout() {
+  localStorage.removeItem("hcRole");
+  localStorage.removeItem("hcStaffName");
+  window.location.href = "login.html";
+}
+
+// ============================================================
+// CLOCK
+// ============================================================
+function updateClock() {
+  const now = new Date();
+  document.getElementById("clockEl").textContent = now.toLocaleTimeString("en-IN", { hour12: false });
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+// ============================================================
+// DATA STORE
+// (In production: replace with Firebase onSnapshot)
+// ============================================================
+
+// --- SOS Logs (read from localStorage, augmented with simulated data) ---
+let sosLogs = [
+  { id: 1, name: "Priya Sharma", blood: "O+", allergies: "Penicillin", contact: "+91 98700 11111", location: "Lat: 25.60128, Lng: 85.14327", time: new Date(Date.now() - 2 * 60000), status: "critical", mapsLink: "https://maps.google.com/?q=25.60128,85.14327" },
+  { id: 2, name: "Arjun Mehta", blood: "B+", allergies: "None", contact: "+91 98700 22222", location: "Lat: 25.61022, Lng: 85.15890", time: new Date(Date.now() - 8 * 60000), status: "critical", mapsLink: "" },
+  { id: 3, name: "Sunita Devi", blood: "A-", allergies: "Sulfa drugs", contact: "+91 98700 33333", location: "Lat: 25.59341, Lng: 85.13012", time: new Date(Date.now() - 25 * 60000), status: "resolved", mapsLink: "" },
+  { id: 4, name: "Raju Kumar", blood: "AB+", allergies: "Latex", contact: "+91 98700 44444", location: "Lat: 25.60890, Lng: 85.16211", time: new Date(Date.now() - 40 * 60000), status: "resolved", mapsLink: "" },
+];
+
+// Try to inject real SOS from localStorage
+try {
+  const realProfile = JSON.parse(localStorage.getItem("userProfile") || "null");
+  if (realProfile && realProfile.name) {
+    sosLogs.unshift({
+      id: 0, name: realProfile.name, blood: realProfile.blood || "—",
+      allergies: realProfile.allergies || "None", contact: realProfile.contact || "—",
+      location: "From your device", time: new Date(), status: "critical", mapsLink: ""
+    });
+  }
+} catch(e) {}
+
+let lastProcessedSOSEventId = 0;
+
+function ingestLatestSOS() {
+  try {
+    const raw = localStorage.getItem("lastSOSData");
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (!parsed || !parsed.id || Number(parsed.id) <= lastProcessedSOSEventId) return;
+
+    const profile = parsed.user || JSON.parse(localStorage.getItem("userProfile") || "null") || {};
+    const name = profile.name || "Unknown User";
+    const blood = profile.blood || "—";
+    const allergies = profile.allergies || "None";
+    const contact = profile.contact || "—";
+    const location = parsed.location || "From user device";
+    const mapsLink = parsed.mapsLink || "";
+    const triggerSource = parsed.source ? ` (${parsed.source})` : "";
+
+    sosLogs.unshift({
+      id: Number(parsed.id),
+      name,
+      blood,
+      allergies,
+      contact,
+      location,
+      time: new Date(parsed.time || Date.now()),
+      status: "critical",
+      mapsLink
+    });
+
+    const existingPatient = patients.find(p => p.name === name);
+    if (existingPatient) {
+      existingPatient.status = "sos";
+      existingPatient.lastSeen = "Just now";
+      existingPatient.blood = blood;
+      existingPatient.allergies = allergies;
+      existingPatient.contact = contact;
+    } else {
+      patients.unshift({ name, blood, allergies, contact, status: "sos", lastSeen: "Just now" });
+    }
+
+    activityLog.unshift({
+      type: "sos",
+      text: `<strong>${name}</strong> triggered SOS${triggerSource} from user device`,
+      time: "Just now"
+    });
+
+    lastProcessedSOSEventId = Number(parsed.id);
+    if (document.getElementById("panel-sos").classList.contains("active")) renderSOS();
+    if (document.getElementById("panel-patients").classList.contains("active")) renderPatients();
+    renderDashboard();
+
+    // ── BUG 5 FIX: Visual flash + audio beep + browser notification on new SOS ──
+    // Flash the page background red briefly
+    document.body.style.transition = "background 0.15s";
+    document.body.style.background = "#1a0505";
+    setTimeout(() => { document.body.style.background = ""; }, 700);
+
+    // Three-beep alert via Web Audio API
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      [0, 0.28, 0.56].forEach(delay => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.frequency.value = 880;
+        osc.type = "sine";
+        gain.gain.setValueAtTime(0.45, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + 0.22);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + 0.22);
+      });
+    } catch(e) {}
+
+    // Browser push notification (if permission was granted)
+    if (typeof Notification !== "undefined" && Notification.permission === "granted") {
+      try {
+        new Notification("🚨 SOS Alert!", {
+          body: `${name} needs help! · ${location}`,
+          icon: "assets/icon-192.png",
+          tag: "sos-" + parsed.id
+        });
+      } catch(e) {}
+    }
+  } catch (e) {
+    // Ignore malformed storage data and keep dashboard running.
+  }
+}
+
+// --- Wards / Beds ---
+let wards = [
+  { id: "gen", name: "General Ward", icon: "🛏️", beds: 28, total: 40 },
+  { id: "icu", name: "ICU", icon: "💉", beds: 4, total: 12 },
+  { id: "emer", name: "Emergency", icon: "🚑", beds: 6, total: 10 },
+  { id: "mat", name: "Maternity", icon: "🍼", beds: 14, total: 20 },
+  { id: "pedi", name: "Paediatric", icon: "🧒", beds: 9, total: 15 },
+  { id: "card", name: "Cardiology", icon: "❤️", beds: 3, total: 8 },
+];
+
+// --- Patients ---
+let patients = [
+  { name: "Priya Sharma", blood: "O+", allergies: "Penicillin", contact: "+91 98700 11111", status: "sos", lastSeen: "Just now" },
+  { name: "Arjun Mehta", blood: "B+", allergies: "None", contact: "+91 98700 22222", status: "sos", lastSeen: "8 min ago" },
+  { name: "Kavita Rao", blood: "A+", allergies: "Aspirin", contact: "+91 98700 55555", status: "admitted", lastSeen: "1 hr ago" },
+  { name: "Manoj Singh", blood: "O-", allergies: "None", contact: "+91 98700 66666", status: "monitoring", lastSeen: "30 min ago" },
+  { name: "Sunita Devi", blood: "A-", allergies: "Sulfa drugs", contact: "+91 98700 33333", status: "discharged", lastSeen: "2 hrs ago" },
+  { name: "Raju Kumar", blood: "AB+", allergies: "Latex", contact: "+91 98700 44444", status: "discharged", lastSeen: "3 hrs ago" },
+];
+
+// Try to inject real user profile
+try {
+  const rp = JSON.parse(localStorage.getItem("userProfile") || "null");
+  if (rp && rp.name && !patients.find(p => p.name === rp.name)) {
+    patients.unshift({ name: rp.name, blood: rp.blood || "—", allergies: rp.allergies || "None", contact: rp.contact || "—", status: "sos", lastSeen: "Just now" });
+  }
+} catch(e) {}
+
+// --- Blood Donors ---
+let donors = [
+  { name: "Manoj Singh", blood: "O-", contact: "+91 98700 66666", dist: "1.2 km" },
+  { name: "Deepak Verma", blood: "B+", contact: "+91 98700 77777", dist: "2.0 km" },
+  { name: "Anjali Patel", blood: "A+", contact: "+91 98700 88888", dist: "3.4 km" },
+];
+
+// Check if current user marked as donor
+try {
+  const isDonor = localStorage.getItem("bloodDonor") === "true";
+  const rp = JSON.parse(localStorage.getItem("userProfile") || "null");
+  if (isDonor && rp && rp.name && !donors.find(d => d.name === rp.name)) {
+    donors.unshift({ name: rp.name, blood: rp.blood || "?", contact: rp.contact || "—", dist: "0.5 km" });
+  }
+} catch(e) {}
+
+// --- Activity Log ---
+let activityLog = [
+  { type: "sos", text: "<strong>Priya Sharma</strong> triggered SOS from Kankarbagh, Patna", time: "2 min ago" },
+  { type: "sos", text: "<strong>Arjun Mehta</strong> triggered SOS from Raja Bazaar, Patna", time: "8 min ago" },
+  { type: "profile", text: "<strong>Kavita Rao</strong> updated medical profile — blood group A+", time: "18 min ago" },
+  { type: "reminder", text: "<strong>Manoj Singh</strong> added medicine reminder: Metformin 500mg", time: "25 min ago" },
+  { type: "hospital", text: "<strong>Sunita Devi</strong> viewed AIIMS Patna hospital details", time: "32 min ago" },
+  { type: "donor", text: "<strong>Manoj Singh</strong> enabled blood donor status — O−", time: "45 min ago" },
+  { type: "profile", text: "<strong>Raju Kumar</strong> saved emergency contact", time: "1 hr ago" },
+  { type: "hospital", text: "<strong>Deepak Verma</strong> searched for hospitals near Phulwarisharif", time: "1.5 hrs ago" },
+];
+
+// Inject current user activity
+try {
+  const rp = JSON.parse(localStorage.getItem("userProfile") || "null");
+  if (rp && rp.name) {
+    activityLog.unshift({ type: "sos", text: `<strong>${rp.name}</strong> triggered SOS from your device`, time: "Just now" });
+    if (localStorage.getItem("bloodDonor") === "true") {
+      activityLog.splice(1, 0, { type: "donor", text: `<strong>${rp.name}</strong> enabled blood donor status`, time: "Just now" });
+    }
+  }
+} catch(e) {}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+const panelTitles = {
+  dashboard: "Dashboard",
+  sos: "SOS Alerts",
+  beds: "Bed Management",
+  patients: "Patient Registry",
+  donors: "Blood Donors",
+  activity: "Activity Log",
+};
+
+function showPanel(id, btn) {
+  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+  document.getElementById("panel-" + id).classList.add("active");
+  if (btn) btn.classList.add("active");
+  document.getElementById("topbarTitle").textContent = panelTitles[id] || id;
+  // Re-render panel
+  if (id === "sos") renderSOS();
+  if (id === "beds") renderBedManage();
+  if (id === "patients") renderPatients();
+  if (id === "donors") renderDonors();
+  if (id === "activity") renderActivityFull();
+}
+
+// ============================================================
+// KPI UPDATE
+// ============================================================
+function updateKPIs() {
+  const activeSOS = sosLogs.filter(s => s.status === "critical").length;
+  document.getElementById("kpiSOS").textContent = activeSOS;
+  document.getElementById("sosBadge").textContent = activeSOS;
+  document.getElementById("sosBadge").style.display = activeSOS > 0 ? "inline-block" : "none";
+
+  const totalBeds = wards.reduce((s, w) => s + w.beds, 0);
+  document.getElementById("kpiBeds").textContent = totalBeds;
+
+  document.getElementById("kpiPatients").textContent = patients.length;
+  document.getElementById("kpiDonors").textContent = donors.length;
+}
+
+// ============================================================
+// DASHBOARD PANEL RENDER
+// ============================================================
+function renderDashboard() {
+  updateKPIs();
+
+  // SOS Feed (top 3)
+  const container = document.getElementById("dashSosList");
+  const top = sosLogs.slice(0, 3);
+  container.innerHTML = top.map(s => renderSOSItem(s, true)).join("") || '<div class="empty"><div class="empty-icon">✅</div>No active alerts</div>';
+
+  // Activity (top 5)
+  document.getElementById("dashActivity").innerHTML = activityLog.slice(0, 5).map(a => `
+    <div class="log-item">
+      <div class="log-dot ${a.type}"></div>
+      <div class="log-text">${a.text}</div>
+      <div class="log-time">${a.time}</div>
+    </div>
+  `).join("");
+
+  // Bed grid
+  document.getElementById("dashBedGrid").innerHTML = wards.map(w => {
+    const pct = Math.round((w.beds / w.total) * 100);
+    const cls = pct > 40 ? "high" : pct > 15 ? "med" : "low";
+    return `
+      <div class="bed-card">
+        <div class="bed-number">${w.icon} ${w.name}</div>
+        <div class="bed-bar"><div class="bed-fill ${cls}" style="width:${pct}%"></div></div>
+        <div class="bed-count">${w.beds}</div>
+        <div class="bed-total">of ${w.total} beds free</div>
+      </div>
+    `;
+  }).join("");
+}
+
+// ============================================================
+// SOS PANEL
+// ============================================================
+let sosFilter = "all";
+function setSOSFilter(f, btn) {
+  sosFilter = f;
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderSOS();
+}
+
+function timeSince(date) {
+  const secs = Math.floor((Date.now() - date) / 1000);
+  if (secs < 60) return secs + "s ago";
+  if (secs < 3600) return Math.floor(secs / 60) + "m ago";
+  return Math.floor(secs / 3600) + "h ago";
+}
+
+function timeClass(date) {
+  const mins = (Date.now() - date) / 60000;
+  if (mins < 5) return "new";
+  if (mins < 30) return "recent";
+  return "old";
+}
+
+function renderSOSItem(s, compact = false) {
+  const initials = s.name.split(" ").map(w => w[0]).join("").slice(0, 2);
+  const tc = timeClass(s.time);
+  return `
+    <div class="sos-item ${s.status === "critical" ? "critical" : s.status === "resolved" ? "resolved" : "active-sos"}">
+      <div class="sos-avatar ${s.status === "resolved" ? "resolved-av" : ""}">${initials}</div>
+      <div class="sos-info">
+        <div class="sos-name">${s.name}</div>
+        <div class="sos-meta">
+          <span class="sos-meta-chip">🩸 ${s.blood}</span>
+          ${s.allergies !== "None" ? `<span class="sos-meta-chip">⚠️ ${s.allergies}</span>` : ""}
+          <span class="sos-meta-chip">📞 ${s.contact}</span>
+        </div>
+        <div class="sos-location">📍 ${s.location}${s.mapsLink ? ` · <a href="${s.mapsLink}" target="_blank" style="color:var(--primary)">Map →</a>` : ""}</div>
+      </div>
+      <div class="sos-actions">
+        <span class="sos-time-badge ${tc}">${timeSince(s.time)}</span>
+        ${s.status === "critical" ? `
+          <button class="btn-sm-action btn-dispatch" onclick="dispatchAmbulance(${s.id})">🚑 Dispatch</button>
+          <button class="btn-sm-action btn-resolve" onclick="resolveAlert(${s.id})">✓ Resolve</button>
+        ` : `<span style="font-size:11px;color:var(--green);font-weight:700;">✓ Resolved</span>`}
+      </div>
+    </div>
+  `;
+}
+
+function renderSOS() {
+  const q = (document.getElementById("sosSearch")?.value || "").toLowerCase();
+  let list = sosLogs;
+  if (sosFilter === "critical") list = list.filter(s => s.status === "critical");
+  if (sosFilter === "resolved") list = list.filter(s => s.status === "resolved");
+  if (q) list = list.filter(s => s.name.toLowerCase().includes(q) || s.blood.toLowerCase().includes(q) || s.location.toLowerCase().includes(q));
+  document.getElementById("sosList").innerHTML = list.length
+    ? list.map(s => renderSOSItem(s)).join("")
+    : '<div class="empty"><div class="empty-icon">✅</div>No alerts match your filter.</div>';
+}
+
+function resolveAlert(id) {
+  const s = sosLogs.find(s => s.id === id);
+  if (s) {
+    s.status = "resolved";
+    activityLog.unshift({ type: "sos", text: `<strong>${staffName}</strong> resolved SOS for <strong>${s.name}</strong>`, time: "Just now" });
+    renderSOS();
+    renderDashboard();
+  }
+}
+
+function dispatchAmbulance(id) {
+  const s = sosLogs.find(s => s.id === id);
+  if (s) {
+    activityLog.unshift({ type: "sos", text: `<strong>${staffName}</strong> dispatched ambulance to <strong>${s.name}</strong> — ${s.location}`, time: "Just now" });
+    alert(`🚑 Ambulance dispatched to ${s.name}!\nLocation: ${s.location}`);
+    renderDashboard();
+  }
+}
+
+// ============================================================
+// BED MANAGEMENT
+// ============================================================
+function renderBedManage() {
+  document.getElementById("bedManageGrid").innerHTML = wards.map((w, i) => {
+    const pct = Math.round((w.beds / w.total) * 100);
+    const cls = pct > 40 ? "high" : pct > 15 ? "med" : "low";
+    return `
+      <div class="bed-card">
+        <div class="bed-number">${w.icon} ${w.name}</div>
+        <div class="bed-bar"><div class="bed-fill ${cls}" id="bedFill${i}" style="width:${pct}%"></div></div>
+        <div class="bed-count" id="bedCount${i}">${w.beds}</div>
+        <div class="bed-total">of ${w.total} beds free</div>
+        <div class="bed-stepper">
+          <button class="bed-btn" onclick="adjustBed(${i}, -1)">−</button>
+          <button class="bed-btn" onclick="adjustBed(${i}, 1)">+</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function adjustBed(i, delta) {
+  wards[i].beds = Math.max(0, Math.min(wards[i].total, wards[i].beds + delta));
+  const pct = Math.round((wards[i].beds / wards[i].total) * 100);
+  const cls = pct > 40 ? "high" : pct > 15 ? "med" : "low";
+  document.getElementById("bedCount" + i).textContent = wards[i].beds;
+  const fill = document.getElementById("bedFill" + i);
+  fill.style.width = pct + "%";
+  fill.className = "bed-fill " + cls;
+  updateKPIs();
+  activityLog.unshift({ type: "hospital", text: `<strong>${staffName}</strong> updated ${wards[i].name}: ${wards[i].beds}/${wards[i].total} beds available`, time: "Just now" });
+}
+
+// ============================================================
+// PATIENTS
+// ============================================================
+let patFilter = "all";
+function setPatFilter(f, btn) {
+  patFilter = f;
+  document.querySelectorAll("#panel-patients .filter-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderPatients();
+}
+
+function renderPatients() {
+  const q = (document.getElementById("patSearch")?.value || "").toLowerCase();
+  let list = patients;
+  if (patFilter !== "all") list = list.filter(p => p.status === patFilter);
+  if (q) list = list.filter(p => p.name.toLowerCase().includes(q) || p.blood.toLowerCase().includes(q) || p.status.toLowerCase().includes(q));
+
+  const statusMap = {
+    sos: '<span class="status-badge sos">🚨 SOS</span>',
+    admitted: '<span class="status-badge admitted">🏥 Admitted</span>',
+    discharged: '<span class="status-badge discharged">✓ Discharged</span>',
+    monitoring: '<span class="status-badge monitoring">🔵 Monitoring</span>',
+  };
+
+  document.getElementById("patientTableBody").innerHTML = list.length ? list.map((p, i) => `
+    <tr>
+      <td style="font-weight:700;">${p.name}</td>
+      <td><span style="font-family:'DM Mono',monospace;font-weight:700;color:var(--red);">${p.blood}</span></td>
+      <td style="font-size:12px;color:var(--text-muted);">${p.allergies}</td>
+      <td class="td-mono">${p.contact}</td>
+      <td>${statusMap[p.status] || p.status}</td>
+      <td class="td-mono">${p.lastSeen}</td>
+      <td>
+        <select onchange="changeStatus(${i}, this.value)" style="background:var(--bg-3);border:1px solid var(--border);color:var(--text);padding:4px 8px;border-radius:7px;font-size:11px;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;outline:none;">
+          <option value="">Update</option>
+          <option value="sos">SOS</option>
+          <option value="admitted">Admit</option>
+          <option value="monitoring">Monitor</option>
+          <option value="discharged">Discharge</option>
+        </select>
+      </td>
+    </tr>
+  `).join("") : `<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--text-muted);">No patients match your filter.</td></tr>`;
+}
+
+function changeStatus(idx, val) {
+  if (!val) return;
+  const originalList = document.querySelectorAll("#panel-patients .filter-btn");
+  const q = (document.getElementById("patSearch")?.value || "").toLowerCase();
+  let list = patients;
+  if (patFilter !== "all") list = list.filter(p => p.status === patFilter);
+  if (q) list = list.filter(p => p.name.toLowerCase().includes(q));
+  const patient = list[idx];
+  if (patient) {
+    activityLog.unshift({ type: "profile", text: `<strong>${staffName}</strong> changed ${patient.name}'s status to <strong>${val}</strong>`, time: "Just now" });
+    patient.status = val;
+    patient.lastSeen = "Just now";
+    renderPatients();
+    updateKPIs();
+  }
+}
+
+// ============================================================
+// DONORS
+// ============================================================
+function renderDonors() {
+  document.getElementById("donorList").innerHTML = donors.length ? donors.map(d => `
+    <div class="donor-row-item">
+      <div class="donor-type-badge">${d.blood}</div>
+      <div class="donor-info">
+        <div class="donor-name">${d.name}</div>
+        <div class="donor-contact">${d.contact}</div>
+      </div>
+      <div class="donor-dist">📍 ${d.dist}</div>
+      <a href="tel:${d.contact.replace(/\s/g,'')}">
+        <button style="padding:6px 14px;background:var(--green-dim);color:var(--green);border:1px solid rgba(34,197,94,0.2);border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;">Call</button>
+      </a>
+    </div>
+  `).join("") : '<div class="empty"><div class="empty-icon">🩸</div>No available donors right now.</div>';
+}
+
+// ============================================================
+// ACTIVITY LOG
+// ============================================================
+function renderActivityFull() {
+  document.getElementById("activityFull").innerHTML = activityLog.length
+    ? activityLog.map(a => `
+      <div class="log-item">
+        <div class="log-dot ${a.type}"></div>
+        <div class="log-text">${a.text}</div>
+        <div class="log-time">${a.time}</div>
+      </div>
+    `).join("")
+    : '<div class="empty">No activity recorded yet.</div>';
+}
+
+function clearLog() {
+  activityLog = [];
+  renderActivityFull();
+}
+
+// ============================================================
+// LIVE SIMULATION (mimic Firebase onSnapshot)
+// ============================================================
+function simulateIncoming() {
+  // Occasionally add a new SOS
+  if (Math.random() < 0.25) {
+    const names = ["Vikram Yadav", "Pooja Gupta", "Amit Tiwari", "Rekha Das", "Suresh Nair"];
+    const bloods = ["O+", "A+", "B+", "AB-", "O-"];
+    const name = names[Math.floor(Math.random() * names.length)];
+    const blood = bloods[Math.floor(Math.random() * bloods.length)];
+    const lat = (25.58 + Math.random() * 0.06).toFixed(5);
+    const lng = (85.10 + Math.random() * 0.08).toFixed(5);
+
+    const newSOS = {
+      id: Date.now(),
+      name, blood,
+      allergies: Math.random() > 0.5 ? "None" : "Penicillin",
+      contact: "+91 987" + Math.floor(Math.random() * 10000000).toString().padStart(7, "0"),
+      location: `Lat: ${lat}, Lng: ${lng}`,
+      time: new Date(),
+      status: "critical",
+      mapsLink: `https://maps.google.com/?q=${lat},${lng}`
+    };
+
+    sosLogs.unshift(newSOS);
+    activityLog.unshift({ type: "sos", text: `<strong>${name}</strong> triggered SOS — ${blood}`, time: "Just now" });
+
+    // If currently on SOS panel, refresh it
+    if (document.getElementById("panel-sos").classList.contains("active")) renderSOS();
+    renderDashboard();
+  }
+
+  // Simulate bed fluctuations
+  wards.forEach(w => {
+    const d = Math.floor(Math.random() * 3) - 1;
+    w.beds = Math.max(0, Math.min(w.total, w.beds + d));
+  });
+  updateKPIs();
+  if (document.getElementById("panel-dashboard").classList.contains("active")) renderDashboard();
+  if (document.getElementById("panel-beds").classList.contains("active")) renderBedManage();
+}
+
+// ============================================================
+// INIT
+// ============================================================
+ingestLatestSOS();
+renderDashboard();
+renderPatients();
+renderDonors();
+setInterval(simulateIncoming, 15000); // every 15s
+
+// ── BUG 3+4 FIX: Poll for new SOS every 2.5s ──
+// localStorage "storage" events only fire in OTHER tabs/windows.
+// This interval catches SOS from the same browser session too.
+setInterval(ingestLatestSOS, 2500);
+
+// ── BUG 5 FIX: Request notification permission on load ──
+if (typeof Notification !== "undefined" && Notification.permission === "default") {
+  Notification.requestPermission();
+}
+
+window.addEventListener("storage", (event) => {
+  if (event.key === "lastSOSEventId" || event.key === "lastSOSData") {
+    ingestLatestSOS();
+  }
+});
+</script>
+</body>
+</html>
